@@ -1,143 +1,1580 @@
+```html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>लक्ष्य एजुकेशन (Lakshya Education) - सरकारी नौकरी की तैयारी संस्थान</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link href="[https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap)" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
-    .hero-gradient {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
-    }
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #print-area, #print-area * {
-        visibility: visible;
-      }
-      #print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshya Education | सरकारी नौकरी की तैयारी का विश्वसनीय संस्थान</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Sans Devanagari & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060c1f',
+                            900: '#0b1536',
+                            800: '#132356',
+                            700: '#1d347a',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Marquee Ticker */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Print Media Rules for A4 Form, ID Cards & Fee Receipt */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #print-area, #print-area * {
+                visibility: visible !important;
+            }
+            #print-area {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                background: #ffffff !important;
+                padding: 12px !important;
+                z-index: 99999 !important;
+                display: block !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="antialiased selection:bg-amber-400 selection:text-navy-950">
 
-  <!-- TOP HEADER -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-    <div class="bg-amber-400 text-slate-950 text-xs font-bold py-1.5 px-4">
-      <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-        <span>🎯 सरकारी नौकरी की तैयारी: SSC GD, Railway, Bihar Police, BSSC, BPSC — दोनों शाखाओं में नामांकन जारी!</span>
-        <span class="hidden sm:inline">📍 1. पानी टंकी के पास | 📍 2. हाई स्कूल के पास</span>
-      </div>
+    <!-- Hidden Print Container -->
+    <div id="print-area" class="hidden"></div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-[100] hidden transform transition-all duration-300">
+        <div class="bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-amber-400/40 flex items-center gap-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
+            <span id="toast-msg" class="text-sm font-semibold">सफलतापूर्वक सेव किया गया!</span>
+        </div>
     </div>
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
-        <div class="w-11 h-11 rounded-xl bg-blue-900 text-amber-400 flex items-center justify-center font-extrabold text-xl shadow">
-          LE
-        </div>
-        <div>
-          <h1 class="text-lg sm:text-xl font-extrabold text-blue-950 leading-tight">लक्ष्य एजुकेशन <span class="text-blue-700 font-bold">(Lakshya Education)</span></h1>
-          <p class="text-xs text-slate-600 font-medium">सरकारी नौकरी की तैयारी का विश्वसनीय संस्थान</p>
-        </div>
-      </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openBlankFormModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
-          <span>📄</span>
-          <span>एडमिशन फॉर्म डाउनलोड</span>
-        </button>
-        <button id="nav-admin-btn" onclick="handleAdminNav()" class="bg-blue-950 hover:bg-blue-900 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
-          <span>🔒</span>
-          <span>Admin Portal</span>
-        </button>
-      </div>
+    <!-- ==================== PUBLIC HOME PAGE VIEW ==================== -->
+    <div id="public-view" class="min-h-screen flex flex-col">
+
+        <!-- Top Live Announcement Ticker -->
+        <div class="bg-navy-950 text-white border-b border-amber-400/30 py-2 overflow-hidden text-xs sm:text-sm font-medium">
+            <div class="animate-marquee flex items-center gap-12">
+                <span class="flex items-center gap-2">
+                    <span class="bg-amber-400 text-navy-950 font-extrabold px-2 py-0.5 rounded text-[11px] uppercase">नया बैच</span>
+                    <span>Bihar Police, SSC GD, Railway NTPC & BSSC Special Target Batch प्रारंभ — दोनों शाखाओं में नामांकन जारी!</span>
+                </span>
+                <span class="flex items-center gap-2 text-amber-300">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>प्रत्येक रविवार फुल-लेंथ OMR एवं CBT टेस्ट सीरीज व विस्तृत डिस्कशन</span>
+                </span>
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-amber-400"></i>
+                    <span>शाखा 1: पानी टंकी के पास | शाखा 2: हाई स्कूल के पास</span>
+                </span>
+                <!-- Duplicate for seamless loop -->
+                <span class="flex items-center gap-2">
+                    <span class="bg-amber-400 text-navy-950 font-extrabold px-2 py-0.5 rounded text-[11px] uppercase">नया बैच</span>
+                    <span>Bihar Police, SSC GD, Railway NTPC & BSSC Special Target Batch प्रारंभ — दोनों शाखाओं में नामांकन जारी!</span>
+                </span>
+                <span class="flex items-center gap-2 text-amber-300">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>प्रत्येक रविवार फुल-लेंथ OMR एवं CBT टेस्ट सीरीज व विस्तृत डिस्कशन</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Sticky Navigation Bar -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+                <!-- Brand Logo -->
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-700 text-amber-400 flex items-center justify-center shadow-lg border border-amber-400/40 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-graduation-cap text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-navy-900">LAKSHYA</span>
+                            <span class="text-lg sm:text-2xl font-extrabold tracking-tight text-amber-600">EDUCATION</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-semibold text-slate-500 -mt-0.5">सरकारी नौकरी की तैयारी संस्थान</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Quick Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-700">
+                    <a href="#branches-section" class="hover:text-navy-800 transition">हमारी शाखाएं</a>
+                    <a href="#batches-section" class="hover:text-navy-800 transition">रनिंग बैच</a>
+                    <a href="#faculty-section" class="hover:text-navy-800 transition">हमारे शिक्षक</a>
+                    <a href="#tests-section" class="hover:text-navy-800 transition">टेस्ट सीरीज</a>
+                </nav>
+
+                <!-- Action Buttons: Download Blank Admission Form + Admin Portal -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openBlankFormModal()" class="px-3 sm:px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-navy-950 font-extrabold text-xs sm:text-sm shadow-md hover:shadow-lg transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span class="hidden sm:inline">एडमिशन फॉर्म डाउनलोड / प्रिंट</span>
+                        <span class="sm:hidden">फॉर्म प्रिंट</span>
+                    </button>
+                    <button onclick="openAdminLogin()" class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer border border-navy-700">
+                        <i class="fa-solid fa-lock text-amber-400"></i>
+                        <span>Admin Portal</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- High-Impact Hero Banner -->
+        <section id="top" class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
+            <!-- Decorative Glow -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold">
+                            <i class="fa-solid fa-award"></i>
+                            <span>क्षेत्र का नंबर-1 प्रतियोगी परीक्षा तैयारी संस्थान</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold leading-tight tracking-tight text-white">
+                            आपकी मेहनत, हमारा मार्गदर्शन — <span class="text-amber-400">सरकारी नौकरी</span> अब पक्की!
+                        </h1>
+
+                        <p class="text-slate-200 text-sm sm:text-lg leading-relaxed max-w-2xl">
+                            अनुभवी शिक्षकों की टीम, नवीनतम परीक्षा पैटर्न पर आधारित स्टडी मटेरियल, साप्ताहिक OMR/CBT टेस्ट और नियमित डाउट क्लास के साथ अपने सपनों को दें नई उड़ान।
+                        </p>
+
+                        <!-- Target Exam Badges -->
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-amber-300">★ Bihar Police & Daroga</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-white">★ SSC GD / CGL / CHSL</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-white">★ Railway NTPC & Group-D</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-amber-300">★ BSSC & BPSC</span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-white">★ Army & Defence</span>
+                        </div>
+
+                        <!-- Hero CTA Buttons -->
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <button onclick="openBlankFormModal()" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl transition flex items-center gap-2.5 cursor-pointer">
+                                <i class="fa-solid fa-print text-lg"></i>
+                                <span>ऑफिशियल एडमिशन फॉर्म डाउनलोड करें</span>
+                            </button>
+                            <a href="#branches-section" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm sm:text-base border border-white/25 transition flex items-center gap-2">
+                                <i class="fa-solid fa-building-columns text-amber-400"></i>
+                                <span>दोनों शाखाओं का विवरण देखें</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Institute Highlights Panel -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Lakshya Education Live Stats</span>
+                                    <h3 class="text-xl font-extrabold text-white mt-0.5">संस्थान की प्रमुख झलकियां</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-amber-400 text-navy-950 flex items-center justify-center font-extrabold text-xl">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3.5">
+                                <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4">
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-amber-400" id="hero-total-students">0</div>
+                                    <div class="text-xs text-slate-300 font-semibold mt-1">कुल नामांकित छात्र-छात्राएं</div>
+                                </div>
+                                <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4">
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400" id="hero-total-batches">0</div>
+                                    <div class="text-xs text-slate-300 font-semibold mt-1">सक्रिय टारगेट बैच</div>
+                                </div>
+                                <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4">
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-sky-400" id="hero-total-teachers">0</div>
+                                    <div class="text-xs text-slate-300 font-semibold mt-1">अनुभवी विषय विशेषज्ञ</div>
+                                </div>
+                                <div class="bg-navy-950/70 border border-white/10 rounded-2xl p-4">
+                                    <div class="text-2xl sm:text-3xl font-extrabold text-rose-400">2</div>
+                                    <div class="text-xs text-slate-300 font-semibold mt-1">सुसज्जित अध्ययन केंद्र</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-amber-400/15 border border-amber-400/30 rounded-2xl p-4 flex items-start gap-3">
+                                <i class="fa-solid fa-circle-info text-amber-400 text-lg mt-0.5"></i>
+                                <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                                    <strong>नामांकन प्रक्रिया:</strong> प्रवेश हेतु ऊपर दिए गए बटन से <strong>एडमिशन फॉर्म प्रिंट/डाउनलोड</strong> करें और पासपोर्ट फोटो व दस्तावेजों के साथ नजदीकी शाखा कार्यालय में जमा करें।
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TWO RECTANGULAR BRANCH CARDS (LIVE BOYS & GIRLS DATA) ==================== -->
+        <section id="branches-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 w-full">
+            <div class="grid md:grid-cols-2 gap-6">
+                
+                <!-- Rectangular Card 1: Pani Tanki Branch -->
+                <div class="bg-white rounded-3xl shadow-xl border-2 border-navy-800/15 overflow-hidden hover:border-amber-400 transition duration-300 flex flex-col justify-between">
+                    <div class="bg-gradient-to-r from-navy-900 to-navy-800 px-6 py-4 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center font-extrabold text-lg shadow">
+                                01
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">प्रथम शाखा (Main Branch)</span>
+                                <h2 class="text-lg sm:text-xl font-extrabold">पानी टंकी के पास</h2>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                            ● Open Now
+                        </span>
+                    </div>
+
+                    <div class="p-6 space-y-5">
+                        <!-- Total + Boys + Girls Live Rectangular Stat Boxes -->
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                                <div class="text-xs font-bold text-slate-500">कुल स्टूडेंट्स</div>
+                                <div id="b1-total" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0</div>
+                            </div>
+                            <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3">
+                                <div class="text-xs font-bold text-blue-700 flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-mars"></i> लड़के (Boys)
+                                </div>
+                                <div id="b1-boys" class="text-2xl sm:text-3xl font-extrabold text-blue-800 mt-1">0</div>
+                            </div>
+                            <div class="bg-pink-50/80 border border-pink-200 rounded-2xl p-3">
+                                <div class="text-xs font-bold text-pink-700 flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-venus"></i> लड़कियां (Girls)
+                                </div>
+                                <div id="b1-girls" class="text-2xl sm:text-3xl font-extrabold text-pink-700 mt-1">0</div>
+                            </div>
+                        </div>
+
+                        <!-- Boys vs Girls Visual Progress Bar -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-blue-700">Boys: <span id="b1-boys-pct">0%</span></span>
+                                <span class="text-slate-500">सक्रिय बैच: <strong id="b1-batches" class="text-navy-900">0</strong></span>
+                                <span class="text-pink-700">Girls: <span id="b1-girls-pct">0%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-pink-200 rounded-full overflow-hidden flex">
+                                <div id="b1-bar" class="bg-blue-600 h-full transition-all duration-500" style="width: 50%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Branch Details & Filter Action -->
+                        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+                            <div class="space-y-1">
+                                <div><i class="fa-solid fa-location-dot text-amber-600 w-4"></i> <strong>पता:</strong> मुख्य पानी टंकी चौक के पास</div>
+                                <div><i class="fa-solid fa-clock text-navy-700 w-4"></i> <strong>समय:</strong> सुबह 06:00 से शाम 06:00 तक</div>
+                            </div>
+                            <button onclick="selectHomeBranch('पानी टंकी के पास')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs transition cursor-pointer">
+                                इस शाखा के बैच देखें →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rectangular Card 2: High School Branch -->
+                <div class="bg-white rounded-3xl shadow-xl border-2 border-navy-800/15 overflow-hidden hover:border-amber-400 transition duration-300 flex flex-col justify-between">
+                    <div class="bg-gradient-to-r from-navy-800 to-indigo-900 px-6 py-4 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center font-extrabold text-lg shadow">
+                                02
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">द्वितीय शाखा (Second Campus)</span>
+                                <h2 class="text-lg sm:text-xl font-extrabold">हाई स्कूल के पास</h2>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                            ● Open Now
+                        </span>
+                    </div>
+
+                    <div class="p-6 space-y-5">
+                        <!-- Total + Boys + Girls Live Rectangular Stat Boxes -->
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                                <div class="text-xs font-bold text-slate-500">कुल स्टूडेंट्स</div>
+                                <div id="b2-total" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0</div>
+                            </div>
+                            <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3">
+                                <div class="text-xs font-bold text-blue-700 flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-mars"></i> लड़के (Boys)
+                                </div>
+                                <div id="b2-boys" class="text-2xl sm:text-3xl font-extrabold text-blue-800 mt-1">0</div>
+                            </div>
+                            <div class="bg-pink-50/80 border border-pink-200 rounded-2xl p-3">
+                                <div class="text-xs font-bold text-pink-700 flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-venus"></i> लड़कियां (Girls)
+                                </div>
+                                <div id="b2-girls" class="text-2xl sm:text-3xl font-extrabold text-pink-700 mt-1">0</div>
+                            </div>
+                        </div>
+
+                        <!-- Boys vs Girls Visual Progress Bar -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-blue-700">Boys: <span id="b2-boys-pct">0%</span></span>
+                                <span class="text-slate-500">सक्रिय बैच: <strong id="b2-batches" class="text-navy-900">0</strong></span>
+                                <span class="text-pink-700">Girls: <span id="b2-girls-pct">0%</span></span>
+                            </div>
+                            <div class="w-full h-3 bg-pink-200 rounded-full overflow-hidden flex">
+                                <div id="b2-bar" class="bg-blue-600 h-full transition-all duration-500" style="width: 50%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Branch Details & Filter Action -->
+                        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+                            <div class="space-y-1">
+                                <div><i class="fa-solid fa-location-dot text-amber-600 w-4"></i> <strong>पता:</strong> राजकीय हाई स्कूल गेट के पास</div>
+                                <div><i class="fa-solid fa-clock text-navy-700 w-4"></i> <strong>समय:</strong> सुबह 06:30 से शाम 05:30 तक</div>
+                            </div>
+                            <button onclick="selectHomeBranch('हाई स्कूल के पास')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs transition cursor-pointer">
+                                इस शाखा के बैच देखें →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== WHY CHOOSE LAKSHYA EDUCATION ==================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6 w-full">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-900 text-sm">साप्ताहिक OMR / CBT टेस्ट</h4>
+                        <p class="text-xs text-slate-500 mt-1">हर रविवार वास्तविक परीक्षा जैसा माहौल और रैंक लिस्ट।</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-900 text-sm">अपडेटेड स्टडी मटेरियल</h4>
+                        <p class="text-xs text-slate-500 mt-1">नवीनतम TCS पैटर्न पर आधारित हिंदी व अंग्रेजी नोट्स।</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-900 text-sm">स्पेशल डाउट काउंटर</h4>
+                        <p class="text-xs text-slate-500 mt-1">कमजोर छात्रों के लिए अलग से गणित व रीजनिंग अभ्यास।</p>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-slate-900 text-sm">अनुशासित एवं सुरक्षित परिसर</h4>
+                        <p class="text-xs text-slate-500 mt-1">छात्र एवं छात्राओं के लिए उत्तम बैठक व मार्गदर्शन व्यवस्था।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== INTERACTIVE BRANCH FILTER BAR ==================== -->
+        <section id="batches-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Course & Batch Explorer</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">चल रहे कोर्स एवं नए बैच</h2>
+                </div>
+
+                <!-- Branch Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-2xl">
+                    <button onclick="setHomeBranchFilter('ALL')" id="home-filter-ALL" class="home-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-navy-900 text-white shadow transition cursor-pointer">
+                        सभी शाखाएं (All)
+                    </button>
+                    <button onclick="setHomeBranchFilter('पानी टंकी के पास')" id="home-filter-पानी टंकी के पास" class="home-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer">
+                        1. पानी टंकी के पास
+                    </button>
+                    <button onclick="setHomeBranchFilter('हाई स्कूल के पास')" id="home-filter-हाई स्कूल के पास" class="home-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition cursor-pointer">
+                        2. हाई स्कूल के पास
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Running Batches Grid -->
+            <div id="home-batches-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== EXPERT FACULTY SHOWCASE ==================== -->
+        <section id="faculty-section" class="bg-slate-100/80 border-y border-slate-200 py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Our Experienced Mentors</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">हमारे अनुभवी शिक्षक (Expert Faculty)</h2>
+                    <p class="text-sm text-slate-600">विषय विशेषज्ञों के सटीक मार्गदर्शन में सरकारी नौकरी की तैयारी करें</p>
+                </div>
+
+                <div id="home-faculty-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TEST SERIES SCHEDULE ==================== -->
+        <section id="tests-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 w-full space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Weekly Assessment & Mock Tests</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950">साप्ताहिक टेस्ट सीरीज एवं परीक्षा रिकॉर्ड</h2>
+                </div>
+                <button onclick="openBlankFormModal()" class="text-sm font-extrabold text-navy-800 hover:text-amber-600 flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>ऑफलाइन एडमिशन फॉर्म प्रिंट करें →</span>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-4 px-5">परीक्षा तिथि (Date)</th>
+                                <th class="py-4 px-5">टेस्ट का नाम / विषय</th>
+                                <th class="py-4 px-5">टारगेट परीक्षा</th>
+                                <th class="py-4 px-5">शाखा (Branch)</th>
+                                <th class="py-4 px-5">पूर्णांक (Marks)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="home-tests-tbody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CLEAN FOOTER ==================== -->
+        <footer class="bg-navy-950 text-slate-300 mt-auto border-t border-navy-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-3 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center font-extrabold text-lg">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">LAKSHYA <span class="text-amber-400">EDUCATION</span></span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        SSC, Railway, Bihar Police, BSSC, BPSC एवं अन्य सभी एकदिवसीय सरकारी नौकरी परीक्षाओं की संपूर्ण तैयारी का समर्पित संस्थान।
+                    </p>
+                </div>
+
+                <div class="space-y-2 text-xs sm:text-sm">
+                    <h4 class="text-white font-extrabold text-base mb-2">हमारी शाखाएं (Branches)</h4>
+                    <p><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i><strong>शाखा 1:</strong> पानी टंकी के पास</p>
+                    <p><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i><strong>शाखा 2:</strong> हाई स्कूल के पास</p>
+                    <p><i class="fa-solid fa-clock text-amber-400 mr-2"></i><strong>कार्यालय समय:</strong> सुबह 06:00 - शाम 06:00</p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white font-extrabold text-base">ऑफिशियल एडमिशन एवं स्टाफ लॉगिन</h4>
+                    <p class="text-xs text-slate-400">छात्र-छात्राएं एडमिशन फॉर्म डाउनलोड करके कार्यालय में जमा करें।</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openBlankFormModal()" class="px-4 py-2 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs cursor-pointer">
+                            <i class="fa-solid fa-download mr-1"></i> एडमिशन फॉर्म (PDF)
+                        </button>
+                        <button onclick="openAdminLogin()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer">
+                            <i class="fa-solid fa-lock mr-1 text-amber-400"></i> Admin Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 py-4 text-center text-xs text-slate-500">
+                © 2026 Lakshya Education. सर्वाधिकार सुरक्षित।
+            </div>
+        </footer>
     </div>
-  </header>
 
-  <!-- ==================== PUBLIC HOME VIEW ==================== -->
-  <main id="public-view" class="flex-1">
-    <!-- Hero Section -->
-    <section class="hero-gradient text-white py-12 sm:py-16 px-4">
-      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-3.5 py-1.5 rounded-full text-xs font-bold text-amber-300">
-            <span>★ SSC • RAILWAY • BIHAR POLICE • BSSC • BPSC • DEFENCE</span>
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight text-white">
-            सरकारी नौकरी का सपना होगा साकार — <span class="text-amber-400">लक्ष्य एजुकेशन</span> के साथ!
-          </h2>
-          <p class="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
-            अनुभवी शिक्षकों की टीम, साप्ताहिक OMR/CBT टेस्ट सीरीज, स्मार्ट क्लासरूम और परीक्षा-उन्मुख स्टडी मटेरियल के साथ अपनी सफलता सुनिश्चित करें। हमारी सेवाएं दो प्रमुख स्थानों पर उपलब्ध हैं।
-          </p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <button onclick="openBlankFormModal()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-5 py-3 rounded-xl shadow-lg text-sm transition flex items-center gap-2">
-              <span>🖨️ एडमिशन फॉर्म डाउनलोड / प्रिंट करें</span>
-            </button>
-            <a href="#branches-section" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold px-5 py-3 rounded-xl text-sm transition">
-              हमारे दोनों ब्रांच देखें ↓
-            </a>
-          </div>
+    <!-- ==================== PRINTABLE A4 BLANK ADMISSION FORM MODAL ==================== -->
+    <div id="blank-form-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <!-- Modal Top Controls -->
+            <div class="bg-navy-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-file-lines text-amber-400 text-xl"></i>
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg">ऑफिशियल एडमिशन फॉर्म (A4 Printable / PDF)</h3>
+                        <p class="text-xs text-slate-300">इसे प्रिंट करें या PDF में सेव करके विद्यार्थी को दें</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="printBlankAdmissionForm()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-navy-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 cursor-pointer shadow">
+                        <i class="fa-solid fa-print"></i>
+                        <span>प्रिंट करें / PDF सेव करें</span>
+                    </button>
+                    <button onclick="closeModal('blank-form-modal')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Actual A4 Form Preview -->
+            <div class="p-4 sm:p-8 bg-slate-100 max-h-[78vh] overflow-y-auto">
+                <div id="a4-admission-form-sheet" class="bg-white max-w-[794px] mx-auto p-6 sm:p-10 border-2 border-navy-900 shadow-md text-slate-900">
+                    <!-- Form Header -->
+                    <div class="border-b-2 border-navy-900 pb-4 flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-14 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center text-2xl font-extrabold">
+                                LE
+                            </div>
+                            <div>
+                                <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">LAKSHYA EDUCATION</h1>
+                                <p class="text-xs sm:text-sm font-bold text-amber-700">सरकारी नौकरी की तैयारी का विश्वसनीय संस्थान (SSC • Railway • Bihar Police • BSSC • BPSC)</p>
+                                <p class="text-xs text-slate-600 mt-0.5">शाखा 1: पानी टंकी के पास | शाखा 2: हाई स्कूल के पास</p>
+                            </div>
+                        </div>
+                        <div class="border-2 border-dashed border-slate-400 w-28 h-32 flex flex-col items-center justify-center text-center p-2 shrink-0 text-[11px] text-slate-500 font-semibold">
+                            <i class="fa-solid fa-user text-2xl text-slate-300 mb-1"></i>
+                            पासपोर्ट साइज फोटो चिपकाएं
+                        </div>
+                    </div>
+
+                    <div class="text-center my-4">
+                        <span class="px-5 py-1.5 bg-navy-900 text-white font-extrabold text-sm rounded-full uppercase tracking-wider">
+                            ADMISSION / REGISTRATION FORM (नामांकन आवेदन पत्र)
+                        </span>
+                    </div>
+
+                    <!-- Office Use Strip -->
+                    <div class="grid grid-cols-3 gap-3 bg-slate-50 border border-slate-300 p-3 rounded-lg text-xs mb-5">
+                        <div><strong>रजिस्ट्रेशन नं (Office):</strong> ______________</div>
+                        <div><strong>नामांकन तिथि:</strong> ____/____/202__</div>
+                        <div><strong>बैच कोड:</strong> _________________</div>
+                    </div>
+
+                    <!-- Branch Selection Checkboxes -->
+                    <div class="mb-5 p-3 border border-slate-300 rounded-lg text-xs sm:text-sm flex flex-wrap items-center gap-6">
+                        <span class="font-extrabold text-navy-900">शाखा चुनें (Select Branch):</span>
+                        <label class="inline-flex items-center gap-2 font-bold">
+                            <span class="w-4 h-4 border-2 border-navy-900 inline-block"></span> 1. पानी टंकी के पास
+                        </label>
+                        <label class="inline-flex items-center gap-2 font-bold">
+                            <span class="w-4 h-4 border-2 border-navy-900 inline-block"></span> 2. हाई स्कूल के पास
+                        </label>
+                    </div>
+
+                    <!-- Student Details Lines -->
+                    <div class="space-y-4 text-xs sm:text-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">1. विद्यार्थी का पूरा नाम (हिंदी/English):</span>
+                            </div>
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">2. लिंग (Gender):</span> &nbsp; [ &nbsp; ] लड़का (Boy) &nbsp;&nbsp; [ &nbsp; ] लड़की (Girl)
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">3. पिता का नाम (Father's Name):</span>
+                            </div>
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">4. माता का नाम (Mother's Name):</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">5. जन्म तिथि (DOB):</span> ____/____/______
+                            </div>
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">6. आधार नं (Aadhaar):</span>
+                            </div>
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">7. वर्ग (Category):</span> Gen / OBC / SC / ST
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">8. विद्यार्थी मोबाइल / WhatsApp नं:</span>
+                            </div>
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">9. अभिभावक मोबाइल नं:</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">10. कोर्स / बैच का नाम:</span>
+                            </div>
+                            <div class="border-b border-slate-400 pb-1.5">
+                                <span class="font-bold">11. शैक्षणिक योग्यता (Qualification):</span>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-slate-400 pb-1.5">
+                            <span class="font-bold">12. स्थायी पता (ग्राम/मोहल्ला, पोस्ट, थाना, जिला, पिन कोड):</span>
+                        </div>
+                        <div class="border-b border-slate-400 pb-3"></div>
+                    </div>
+
+                    <!-- Declaration -->
+                    <div class="mt-6 p-3.5 bg-slate-50 border border-slate-300 rounded-lg text-xs leading-relaxed">
+                        <strong>घोषणा (Declaration):</strong> मैं यह घोषणा करता/करती हूँ कि उपरोक्त सभी जानकारी सत्य हैं। मैं संस्थान के सभी नियमों, अनुशासन एवं शुल्क नीति का पूर्णतः पालन करूँगा/करूँगी।
+                    </div>
+
+                    <!-- Signatures -->
+                    <div class="mt-12 pt-4 flex items-end justify-between text-xs font-bold">
+                        <div class="text-center">
+                            <div class="w-40 border-t border-slate-700 pt-1">विद्यार्थी के हस्ताक्षर</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-40 border-t border-slate-700 pt-1">अभिभावक के हस्ताक्षर</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-44 border-t border-navy-900 pt-1 text-navy-900">निदेशक / कार्यालय मुहर</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+    </div>
 
-        <!-- Quick Highlights Card -->
-        <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-200">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
-            <h3 class="font-extrabold text-blue-950 text-base">संस्थान की लाइव झलक (Live Overview)</h3>
-            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full">सत्र 2026-27</span>
-          </div>
-          <div class="grid grid-cols-2 gap-3.5">
-            <div class="bg-blue-50 border border-blue-100 p-4 rounded-xl">
-              <div class="text-xs font-bold text-blue-700">कुल नामांकित छात्र</div>
-              <div id="pub-total-students" class="text-2xl font-extrabold text-blue-950 mt-1">0</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">दोनों शाखाओं में सक्रिय</div>
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-navy-950">Admin Office Portal</h3>
+                        <p class="text-xs text-slate-500">केवल कार्यालय स्टाफ व निदेशक हेतु</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl">
-              <div class="text-xs font-bold text-amber-800">चल रहे बैच (Batches)</div>
-              <div id="pub-total-batches" class="text-2xl font-extrabold text-slate-950 mt-1">0</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">टारगेट व फाउंडेशन</div>
-            </div>
-            <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl">
-              <div class="text-xs font-bold text-emerald-800">अनुभवी शिक्षक</div>
-              <div id="pub-total-teachers" class="text-2xl font-extrabold text-emerald-950 mt-1">0</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">विषय विशेषज्ञ फैकल्टी</div>
-            </div>
-            <div class="bg-purple-50 border border-purple-100 p-4 rounded-xl">
-              <div class="text-xs font-bold text-purple-800">आयोजित टेस्ट सीरीज</div>
-              <div id="pub-total-tests" class="text-2xl font-extrabold text-purple-950 mt-1">0</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">साप्ताहिक OMR टेस्ट</div>
-            </div>
-          </div>
-          <div class="mt-4 bg-slate-100 rounded-xl p-3 text-xs text-slate-700 font-medium">
-            ℹ️ <strong>नोट:</strong> नया नामांकन केवल कार्यालय में फॉर्म जमा करके एडमिन द्वारा किया जाता है। ऊपर दिए बटन से खाली एडमिशन फॉर्म डाउनलोड करें।
-          </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">सिक्योरिटी PIN दर्ज करें (Default PIN: 1234)</label>
+                    <input type="password" id="admin-pin-input" maxlength="8" placeholder="••••" required class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-navy-800 focus:outline-none text-center text-2xl font-extrabold tracking-widest">
+                </div>
+                <div class="flex gap-2.5">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm shadow-lg transition cursor-pointer">
+                        पोर्टल अनलॉक करें
+                    </button>
+                    <button type="button" onclick="quickDemoLogin()" class="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-navy-950 font-extrabold text-xs transition cursor-pointer">
+                        Demo Unlock
+                    </button>
+                </div>
+            </form>
         </div>
-      </div>
-    </section>
+    </div>
 
-    <!-- RECTANGULAR BRANCH CARDS (BOYS & GIRLS LIVE DATA) -->
-    <section id="branches-section" class="max-w-7xl mx-auto px-4 py-12">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-100 px-3 py-1 rounded-full">हमारी दोनों शाखाएं</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">ब्रांच-वार छात्र एवं बैच विवरण</h2>
-        <p class="text-sm text-slate-600 mt-1">प्रत्येक शाखा में लड़कों (Boys) और लड़कियों (Girls) की लाइव संख्या एवं बैच की स्थिति</p>
-      </div>
+    <!-- ==================== ADMIN MANAGEMENT PORTAL VIEW ==================== -->
+    <div id="admin-view" class="hidden min-h-screen flex-col bg-slate-100">
+        
+        <!-- Admin Top Bar -->
+        <header class="bg-navy-950 text-white sticky top-0 z-40 shadow-lg border-b border-navy-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-base sm:text-lg leading-tight">LAKSHYA EDUCATION <span class="text-amber-400">ADMIN</span></h1>
+                        <p class="text-[11px] text-slate-400">Multi-Branch Coaching & ID Card Management</p>
+                    </div>
+                </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Branch 1 Rectangular Card
+                <!-- GLOBAL BRANCH SWITCHER -->
+                <div class="flex items-center gap-1.5 bg-navy-900 p-1 rounded-xl border border-navy-700 overflow-x-auto">
+                    <button onclick="setAdminBranch('ALL')" id="adm-br-ALL" class="adm-br-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-400 text-navy-950 transition cursor-pointer whitespace-nowrap">
+                        सभी ब्रांच (All)
+                    </button>
+                    <button onclick="setAdminBranch('पानी टंकी के पास')" id="adm-br-पानी टंकी के पास" class="adm-br-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer whitespace-nowrap">
+                        1. पानी टंकी के पास
+                    </button>
+                    <button onclick="setAdminBranch('हाई स्कूल के पास')" id="adm-br-हाई स्कूल के पास" class="adm-br-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer whitespace-nowrap">
+                        2. हाई स्कूल के पास
+                    </button>
+                </div>
+
+                <button onclick="exitAdminPortal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-globe text-amber-400"></i>
+                    <span>Public Home Page</span>
+                </button>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="bg-navy-900 border-t border-navy-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 overflow-x-auto py-1.5">
+                    <button onclick="switchAdminTab('dashboard')" id="tab-btn-dashboard" class="adm-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-navy-950 flex items-center gap-2 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-chart-pie text-amber-600"></i> डैशबोर्ड & फीस रिपोर्ट
+                    </button>
+                    <button onclick="switchAdminTab('students')" id="tab-btn-students" class="adm-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-user-graduate"></i> स्टूडेंट्स & ID कार्ड
+                    </button>
+                    <button onclick="switchAdminTab('teachers')" id="tab-btn-teachers" class="adm-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-chalkboard-user"></i> टीचर्स & ID कार्ड
+                    </button>
+                    <button onclick="switchAdminTab('batches')" id="tab-btn-batches" class="adm-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-layer-group"></i> नया बैच लॉन्च
+                    </button>
+                    <button onclick="switchAdminTab('tests')" id="tab-btn-tests" class="adm-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-file-pen"></i> टेस्ट सीरीज
+                    </button>
+                    <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="adm-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Firebase / Settings
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Main Workspace -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1 space-y-6">
+
+            <!-- TAB 1: DASHBOARD & FEE ANALYTICS -->
+            <div id="adm-tab-dashboard" class="adm-tab-panel space-y-6">
+                <!-- Year & Month Filters -->
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-navy-950">वार्षिक एवं मासिक फीस विश्लेषण</h2>
+                        <p class="text-xs text-slate-500">चयनित शाखा: <strong id="dash-branch-label" class="text-navy-800">सभी ब्रांच</strong></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-0.5">साल चुनें (Year)</label>
+                            <select id="dash-year-filter" onchange="renderAdminDashboard()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50">
+                                <option value="ALL">सभी साल (All Years)</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 mb-0.5">महीना चुनें (Month)</label>
+                            <select id="dash-month-filter" onchange="renderAdminDashboard()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50">
+                                <option value="ALL">पूरा साल (All Months)</option>
+                                <option value="01">जनवरी (Jan)</option>
+                                <option value="02">फरवरी (Feb)</option>
+                                <option value="03">मार्च (Mar)</option>
+                                <option value="04">अप्रैल (Apr)</option>
+                                <option value="05">मई (May)</option>
+                                <option value="06">जून (Jun)</option>
+                                <option value="07">जुलाई (Jul)</option>
+                                <option value="08">अगस्त (Aug)</option>
+                                <option value="09">सितंबर (Sep)</option>
+                                <option value="10">अक्टूबर (Oct)</option>
+                                <option value="11">नवंबर (Nov)</option>
+                                <option value="12">दिसंबर (Dec)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold text-slate-500">कुल जमा फीस (Collected)</span>
+                                <div id="kpi-collected" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">₹0</div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold text-slate-500">बकाया फीस (Pending Due)</span>
+                                <div id="kpi-due" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">₹0</div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold text-slate-500">कुल स्टूडेंट्स (Boys / Girls)</span>
+                                <div id="kpi-students" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">0</div>
+                                <div id="kpi-gender-split" class="text-[11px] font-bold text-slate-500 mt-0.5">Boys: 0 | Girls: 0</div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold text-slate-500">सक्रिय बैच & शिक्षक</span>
+                                <div id="kpi-batches-teachers" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0 / 0</div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch-wise Fee Collection Bar Chart & Table -->
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-extrabold text-navy-950 text-base">महीने के अनुसार कलेक्शन ग्राफ</h3>
+                        <div id="monthly-chart-bars" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-extrabold text-navy-950 text-base">बैच के अनुसार फीस एवं शिक्षक विवरण</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700">
+                                        <th class="py-2.5 px-3 rounded-l-lg">बैच का नाम</th>
+                                        <th class="py-2.5 px-3">शुरू तिथि</th>
+                                        <th class="py-2.5 px-3">शिक्षक</th>
+                                        <th class="py-2.5 px-3">जमा फीस</th>
+                                        <th class="py-2.5 px-3 rounded-r-lg">बकाया</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dash-batch-summary-tbody" class="divide-y divide-slate-100">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: STUDENTS & AUTO ID CARD -->
+            <div id="adm-tab-students" class="adm-tab-panel hidden space-y-6">
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Add Student Biodata Form -->
+                    <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="font-extrabold text-navy-950 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus text-amber-600"></i>
+                                <span>नया स्टूडेंट एडमिशन (Auto ID Card)</span>
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">बायोडाटा सेव करते ही ID कार्ड अपने आप बन जाएगा</p>
+                        </div>
+
+                        <form id="student-form" onsubmit="saveStudent(event)" class="space-y-3 text-xs sm:text-sm">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">शाखा चुनें *</label>
+                                    <select id="st-branch" onchange="updateStudentBatchOptions()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-semibold">
+                                        <option value="पानी टंकी के पास">पानी टंकी के पास</option>
+                                        <option value="हाई स्कूल के पास">हाई स्कूल के पास</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">लिंग (Gender) *</label>
+                                    <select id="st-gender" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-semibold">
+                                        <option value="Boy">लड़का (Boy)</option>
+                                        <option value="Girl">लड़की (Girl)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">कोर्स / बैच चुनें *</label>
+                                <select id="st-batch" onchange="autoFillBatchFee()" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-semibold"></select>
+                            </div>
+
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">स्टूडेंट का पूरा नाम *</label>
+                                <input type="text" id="st-name" required placeholder="उदा: राहुल कुमार" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">पिता का नाम *</label>
+                                    <input type="text" id="st-father" required placeholder="पिता का नाम" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">मोबाइल नं *</label>
+                                    <input type="tel" id="st-mobile" required placeholder="9876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">कुल फीस (₹) *</label>
+                                    <input type="number" id="st-total-fee" required min="0" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">जमा फीस (₹) *</label>
+                                    <input type="number" id="st-paid-fee" required min="0" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 font-bold text-emerald-700">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">एडमिशन डेट *</label>
+                                    <input type="date" id="st-date" required class="w-full px-2 py-2 rounded-xl border border-slate-300 text-xs">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">पूरा पता (Address) *</label>
+                                <input type="text" id="st-address" required placeholder="ग्राम / मोहल्ला, जिला" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">स्टूडेंट फोटो अपलोड करें (ID Card हेतु)</label>
+                                <input type="file" id="st-photo-input" accept="image/*" onchange="previewPhoto(event, 'st-photo-preview')" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-amber-100 file:text-amber-900">
+                                <img id="st-photo-preview" src="https://placehold.co/120x120/0b1536/fbbf24?text=Photo" alt="Preview" class="w-16 h-16 rounded-xl object-cover mt-2 border border-slate-300">
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm shadow-lg transition cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-id-card text-amber-400"></i>
+                                <span>सेव करें & ऑटो ID कार्ड बनाएं</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Students List & Quick Actions -->
+                    <div class="lg:col-span-8 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="font-extrabold text-navy-950 text-base">नामांकित स्टूडेंट्स सूची</h3>
+                            <input type="text" id="st-search" oninput="renderAdminStudents()" placeholder="नाम, रोल नं या मोबाइल खोजें..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm w-full sm:w-64">
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700">
+                                        <th class="py-3 px-3">फोटो / नाम</th>
+                                        <th class="py-3 px-3">शाखा / बैच</th>
+                                        <th class="py-3 px-3">फीस स्थिति</th>
+                                        <th class="py-3 px-3 text-right">ID कार्ड & एक्शन</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-students-tbody" class="divide-y divide-slate-100">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: TEACHERS & AUTO ID CARD -->
+            <div id="adm-tab-teachers" class="adm-tab-panel hidden space-y-6">
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Add Teacher Form -->
+                    <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="font-extrabold text-navy-950 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-chalkboard-user text-amber-600"></i>
+                                <span>नया शिक्षक जोड़ें (Auto ID Card)</span>
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">एक बार जोड़ें, फिर हर नए बैच में डायरेक्ट सिलेक्ट करें</p>
+                        </div>
+
+                        <form id="teacher-form" onsubmit="saveTeacher(event)" class="space-y-3 text-xs sm:text-sm">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">शिक्षक का पूरा नाम *</label>
+                                <input type="text" id="tc-name" required placeholder="उदा: Er. राकेश कुमार" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">मुख्य विषय *</label>
+                                    <input type="text" id="tc-subject" required placeholder="Maths & Reasoning" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">योग्यता *</label>
+                                    <input type="text" id="tc-qual" required placeholder="B.Tech / M.Sc" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">मोबाइल नं *</label>
+                                    <input type="tel" id="tc-mobile" required placeholder="9876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">शाखा (Branch) *</label>
+                                    <select id="tc-branch" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-semibold">
+                                        <option value="दोनों शाखाएं">दोनों शाखाएं</option>
+                                        <option value="पानी टंकी के पास">पानी टंकी के पास</option>
+                                        <option value="हाई स्कूल के पास">हाई स्कूल के पास</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">जॉइनिंग तिथि</label>
+                                <input type="date" id="tc-date" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">शिक्षक फोटो अपलोड करें</label>
+                                <input type="file" id="tc-photo-input" accept="image/*" onchange="previewPhoto(event, 'tc-photo-preview')" class="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:font-bold file:bg-amber-100 file:text-amber-900">
+                                <img id="tc-photo-preview" src="https://placehold.co/120x120/0b1536/fbbf24?text=Faculty" alt="Preview" class="w-16 h-16 rounded-xl object-cover mt-2 border border-slate-300">
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm shadow-lg transition cursor-pointer flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-id-badge text-amber-400"></i>
+                                <span>शिक्षक सेव करें & ID कार्ड बनाएं</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Teachers Cards Grid -->
+                    <div class="lg:col-span-8 grid sm:grid-cols-2 gap-4 h-fit" id="admin-teachers-grid">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: SMART BATCH LAUNCH (SELECT EXISTING TEACHERS) -->
+            <div id="adm-tab-batches" class="adm-tab-panel hidden space-y-6">
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Launch New Course / Batch Form -->
+                    <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit space-y-4">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="font-extrabold text-navy-950 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-amber-600"></i>
+                                <span>नया कोर्स / बैच लॉन्च करें</span>
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">पढ़ाने वाले शिक्षकों को नीचे सिर्फ टिक (Select) करें</p>
+                        </div>
+
+                        <form id="batch-form" onsubmit="saveBatch(event)" class="space-y-3.5 text-xs sm:text-sm">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">कोर्स / बैच का नाम *</label>
+                                <input type="text" id="bt-name" required placeholder="उदा: Bihar Police Target Batch 2026" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">शाखा चुनें *</label>
+                                    <select id="bt-branch" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-semibold">
+                                        <option value="पानी टंकी के पास">पानी टंकी के पास</option>
+                                        <option value="हाई स्कूल के पास">हाई स्कूल के पास</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">शुरू होने की तारीख *</label>
+                                    <input type="date" id="bt-start-date" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">बैच का समय *</label>
+                                    <input type="text" id="bt-timing" required placeholder="07:00 AM - 10:00 AM" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">कोर्स फीस (₹) *</label>
+                                    <input type="number" id="bt-fee" required min="0" placeholder="3500" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold">
+                                </div>
+                            </div>
+
+                            <!-- Select Teachers Checkboxes -->
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1.5">इस बैच में कौन-कौन शिक्षक पढ़ाएंगे? *</label>
+                                <div id="batch-teacher-checkboxes" class="space-y-2 max-h-44 overflow-y-auto p-3 rounded-xl border border-slate-200 bg-slate-50">
+                                    <!-- Populated via JS -->
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm shadow-lg transition cursor-pointer">
+                                नया बैच सेव करें
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Existing Batches List -->
+                    <div class="lg:col-span-7 space-y-4" id="admin-batches-list">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: TEST SERIES -->
+            <div id="adm-tab-tests" class="adm-tab-panel hidden space-y-6">
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm h-fit space-y-4">
+                        <h3 class="font-extrabold text-navy-950 text-base border-b border-slate-100 pb-3">नया टेस्ट रिकॉर्ड जोड़ें</h3>
+                        <form onsubmit="saveTest(event)" class="space-y-3 text-xs sm:text-sm">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">टेस्ट की तारीख (Date) *</label>
+                                <input type="date" id="ts-date" required class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">टेस्ट का नाम / विषय *</label>
+                                <input type="text" id="ts-title" required placeholder="उदा: Full Length Mock Test #05 (GK/GS + Maths)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">टारगेट परीक्षा *</label>
+                                    <input type="text" id="ts-exam" required placeholder="Bihar Police / SSC" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">पूर्णांक (Marks) *</label>
+                                    <input type="number" id="ts-marks" required value="100" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">शाखा चुनें *</label>
+                                <select id="ts-branch" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 font-semibold">
+                                    <option value="दोनों शाखाएं">दोनों शाखाएं</option>
+                                    <option value="पानी टंकी के पास">पानी टंकी के पास</option>
+                                    <option value="हाई स्कूल के पास">हाई स्कूल के पास</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 text-white font-extrabold text-sm cursor-pointer">
+                                टेस्ट रिकॉर्ड सेव करें
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-8 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="font-extrabold text-navy-950 text-base mb-4">आयोजित टेस्ट सीरीज सूची</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700">
+                                        <th class="py-2.5 px-3">तिथि</th>
+                                        <th class="py-2.5 px-3">टेस्ट विवरण</th>
+                                        <th class="py-2.5 px-3">शाखा</th>
+                                        <th class="py-2.5 px-3">पूर्णांक</th>
+                                        <th class="py-2.5 px-3 text-right">एक्शन</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-tests-tbody" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 6: FIREBASE SYNC & SETTINGS -->
+            <div id="adm-tab-settings" class="adm-tab-panel hidden max-w-2xl mx-auto space-y-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-extrabold text-navy-950 flex items-center gap-2">
+                        <i class="fa-solid fa-database text-amber-600"></i>
+                        <span>Firebase Live Sync & Security Settings</span>
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        सभी कंप्यूटर और मोबाइल पर डेटा लाइव सिंक रखने के लिए अपना <strong>Firebase Realtime Database URL</strong> यहाँ पेस्ट करें (उदा: <code>https://lakshya-education-default-rtdb.firebaseio.com</code>)।
+                    </p>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Firebase Realtime Database URL</label>
+                        <input type="url" id="firebase-url-input" placeholder="https://your-project-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="saveFirebaseUrl()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                            Firebase URL सेव & सिंक करें
+                        </button>
+                        <button onclick="resetDemoData()" class="px-5 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm cursor-pointer">
+                            Demo Data रीसेट करें
+                        </button>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 space-y-2">
+                        <label class="block text-xs font-bold text-slate-700">Admin Security PIN बदलें</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="new-pin-input" maxlength="8" placeholder="नया PIN लिखें" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            <button onclick="changeAdminPin()" class="px-4 py-2 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs cursor-pointer">PIN अपडेट करें</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ==================== AUTO GENERATED ID CARD MODAL (STUDENT & TEACHER) ==================== -->
+    <div id="id-card-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="id-modal-title" class="font-extrabold text-navy-950 text-base">ऑटोमैटिक जनरेटेड ID कार्ड</h3>
+                <button onclick="closeModal('id-card-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Printable ID Card Preview -->
+            <div id="id-card-render-target" class="flex justify-center"></div>
+
+            <div class="flex gap-3">
+                <button onclick="printIdCard()" class="flex-1 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+                    <i class="fa-solid fa-print text-amber-400"></i>
+                    <span>ID कार्ड प्रिंट करें</span>
+                </button>
+                <button onclick="closeModal('id-card-modal')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">
+                    बंद करें
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RECORD FEE PAYMENT MODAL ==================== -->
+    <div id="fee-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-navy-950 text-base">बकाया फीस जमा करें</h3>
+                <button onclick="closeModal('fee-modal')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitFeePayment(event)" class="space-y-4 text-sm">
+                <input type="hidden" id="fee-st-id">
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div id="fee-st-name" class="font-extrabold text-navy-900 text-base"></div>
+                    <div id="fee-st-balance" class="text-xs font-bold text-rose-600"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">जमा राशि (₹ में) *</label>
+                    <input type="number" id="fee-amount-input" required min="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-extrabold text-emerald-700">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">जमा करने की तारीख *</label>
+                    <input type="date" id="fee-date-input" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm cursor-pointer shadow">
+                    फीस जमा करें & रसीद देखें
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        const STORAGE_KEY = 'lakshya_edu_portal_v3';
+        const PIN_KEY = 'lakshya_edu_admin_pin';
+        const FB_URL_KEY = 'lakshya_edu_fb_url';
+
+        const defaultDemoData = {
+            teachers: [
+                {
+                    id: 'TCH-101',
+                    name: 'Er. राकेश कुमार',
+                    subject: 'Maths & Reasoning',
+                    qual: 'B.Tech (NIT Patna)',
+                    mobile: '9835011223',
+                    branch: 'दोनों शाखाएं',
+                    joinDate: '2025-01-10',
+                    photo: 'https://placehold.co/150x150/0b1536/fbbf24?text=Er.+Rakesh'
+                },
+                {
+                    id: 'TCH-102',
+                    name: 'प्रो. अमित सिन्हा',
+                    subject: 'GK / GS & Bihar Special',
+                    qual: 'M.A. History (BPSC Mains)',
+                    mobile: '9934044556',
+                    branch: 'पानी टंकी के पास',
+                    joinDate: '2025-02-05',
+                    photo: 'https://placehold.co/150x150/132356/fbbf24?text=Prof.+Amit'
+                },
+                {
+                    id: 'TCH-103',
+                    name: 'पूजा कुमारी मैम',
+                    subject: 'General Science & Hindi',
+                    qual: 'M.Sc. Physics, B.Ed',
+                    mobile: '9123456780',
+                    branch: 'हाई स्कूल के पास',
+                    joinDate: '2025-03-12',
+                    photo: 'https://placehold.co/150x150/1d347a/fbbf24?text=Pooja+Mam'
+                }
+            ],
+            batches: [
+                {
+                    id: 'BAT-201',
+                    name: 'Bihar Police & Daroga Target Batch',
+                    branch: 'पानी टंकी के पास',
+                    startDate: '2026-01-15',
+                    timing: '07:00 AM - 10:00 AM',
+                    fee: 3500,
+                    teacherIds: ['TCH-101', 'TCH-102']
+                },
+                {
+                    id: 'BAT-202',
+                    name: 'SSC GD & Railway NTPC Foundation',
+                    branch: 'हाई स्कूल के पास',
+                    startDate: '2026-02-01',
+                    timing: '08:00 AM - 11:00 AM',
+                    fee: 4000,
+                    teacherIds: ['TCH-101', 'TCH-103']
+                },
+                {
+                    id: 'BAT-203',
+                    name: 'BSSC Inter Level Special Batch',
+                    branch: 'पानी टंकी के पास',
+                    startDate: '2026-03-10',
+                    timing: '03:00 PM - 06:00 PM',
+                    fee: 3000,
+                    teacherIds: ['TCH-101', 'TCH-102', 'TCH-103']
+                }
+            ],
+            students: [
+                {
+                    id: 'LE-PT-1001',
+                    name: 'राहुल कुमार',
+                    father: 'श्री मनोज यादव',
+                    mobile: '9801234567',
+                    gender: 'Boy',
+                    branch: 'पानी टंकी के पास',
+                    batchId: 'BAT-201',
+                    totalFee: 3500,
+                    paidFee: 3500,
+                    joinDate: '2026-01-16',
+                    address: 'स्टेशन रोड, पानी टंकी चौक',
+                    photo: 'https://placehold.co/150x150/1e3a8a/ffffff?text=Rahul',
+                    payments: [{ amount: 3500, date: '2026-01-16' }]
+                },
+                {
+                    id: 'LE-PT-1002',
+                    name: 'अंजलि कुमारी',
+                    father: 'श्री सुरेश प्रसाद',
+                    mobile: '9709876543',
+                    gender: 'Girl',
+                    branch: 'पानी टंकी के पास',
+                    batchId: 'BAT-203',
+                    totalFee: 3000,
+                    paidFee: 2000,
+                    joinDate: '2026-03-11',
+                    address: 'गाँधी नगर, वार्ड 04',
+                    photo: 'https://placehold.co/150x150/831843/ffffff?text=Anjali',
+                    payments: [{ amount: 2000, date: '2026-03-11' }]
+                },
+                {
+                    id: 'LE-PT-1003',
+                    name: 'अमित राज',
+                    father: 'श्री दिनेश सिंह',
+                    mobile: '9852147852',
+                    gender: 'Boy',
+                    branch: 'पानी टंकी के पास',
+                    batchId: 'BAT-201',
+                    totalFee: 3500,
+                    paidFee: 2500,
+                    joinDate: '2026-02-05',
+                    address: 'रामपुर रोड',
+                    photo: 'https://placehold.co/150x150/0f172a/fbbf24?text=Amit',
+                    payments: [{ amount: 2500, date: '2026-02-05' }]
+                },
+                {
+                    id: 'LE-HS-2001',
+                    name: 'विक्की कुमार',
+                    father: 'श्री राजेंद्र शर्मा',
+                    mobile: '9631254789',
+                    gender: 'Boy',
+                    branch: 'हाई स्कूल के पास',
+                    batchId: 'BAT-202',
+                    totalFee: 4000,
+                    paidFee: 4000,
+                    joinDate: '2026-02-02',
+                    address: 'हाई स्कूल रोड, ब्लॉक चौक',
+                    photo: 'https://placehold.co/150x150/1d4ed8/ffffff?text=Vicky',
+                    payments: [{ amount: 4000, date: '2026-02-02' }]
+                },
+                {
+                    id: 'LE-HS-2002',
+                    name: 'नेहा कुमारी',
+                    father: 'श्री अशोक गुप्ता',
+                    mobile: '9123987456',
+                    gender: 'Girl',
+                    branch: 'हाई स्कूल के पास',
+                    batchId: 'BAT-202',
+                    totalFee: 4000,
+                    paidFee: 2500,
+                    joinDate: '2026-02-14',
+                    address: 'बाजार समिति रोड',
+                    photo: 'https://placehold.co/150x150/9d174d/ffffff?text=Neha',
+                    payments: [{ amount: 2500, date: '2026-02-14' }]
+                }
+            ],
+            tests: [
+                {
+                    id: 'TST-01',
+                    date: '2026-03-15',
+                    title: 'Bihar Police Full Length OMR Mock Test #04',
+                    exam: 'Bihar Police / Daroga',
+                    branch: 'पानी टंकी के पास',
+                    marks: 100
+                },
+                {
+                    id: 'TST-02',
+                    date: '2026-03-22',
+                    title: 'SSC GD & Railway CBT Speed Test (Maths + Reasoning)',
+                    exam: 'SSC GD / Railway',
+                    branch: 'हाई स्कूल के पास',
+                    marks: 160
+                },
+                {
+                    id: 'TST-03',
+                    date: '2026-03-29',
+                    title: 'Combined Bihar GK & Current Affairs Maha-Test',
+                    exam: 'BSSC / BPSC / All Exams',
+                    branch: 'दोनों शाखाएं',
+                    marks: 100
+                }
+            ]
+        };
+
+        let appData = loadData();
+        let homeBranchFilter = 'ALL';
+        let adminBranchFilter = 'ALL';
+        let stPhotoBase64 = 'https://placehold.co/150x150/0b1536/fbbf24?text=Student';
+        let tcPhotoBase64 = 'https://placehold.co/150x150/0b1536/fbbf24?text=Faculty';
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) { console.error(e); }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultDemoData));
+            return JSON.parse(JSON.stringify(defaultDemoData));
+        }
+
+        function persistData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                syncToFirebase();
+            } catch (e) {
+                showToast('Storage Full! कृपया पुरानी फोटो हटाएं।', true);
+            }
+        }
+
+        async function syncToFirebase() {
+            const url = localStorage.getItem(FB_URL_KEY);
+            if (!url) return;
+            try {
+                const cleanUrl = url.replace(/\/$/, '') + '/lakshya_data.json';
+                await fetch(cleanUrl, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(appData)
+                });
+            } catch (err) { console.warn('Firebase sync error:', err); }
+        }
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = isError ? 'fa-solid fa-circle-exclamation text-rose-400 text-lg' : 'fa-solid fa-circle-check text-amber-400 text-lg';
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3200);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // ==================== HOME PAGE RENDERING ====================
+        function setHomeBranchFilter(branch) {
+            homeBranchFilter = branch;
+            document.querySelectorAll('.home-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'shadow');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById('home-filter-' + branch);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-navy-900', 'text-white', 'shadow');
+                activeBtn.classList.remove('text-slate-600');
+            }
+            renderHomePage();
+        }
+
+        function selectHomeBranch(branch) {
+            setHomeBranchFilter(branch);
+            document.getElementById('batches-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderHomePage() {
+            // Hero Live Stats
+            document.getElementById('hero-total-students').textContent = appData.students.length;
+            document.getElementById('hero-total-batches').textContent = appData.batches.length;
+            document.getElementById('hero-total-teachers').textContent = appData.teachers.length;
+
+            // Rectangular Branch Cards Live Boys & Girls Counts
+            updateBranchRectStats('पानी टंकी के पास', 'b1');
+            updateBranchRectStats('हाई स्कूल के पास', 'b2');
+
+            // Render Batches Grid
+            const batchesGrid = document.getElementById('home-batches-grid');
+            const filteredBatches = appData.batches.filter(b => homeBranchFilter === 'ALL' || b.branch === homeBranchFilter);
+            if (!filteredBatches.length) {
+                batchesGrid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 bg-white rounded-2xl borde
