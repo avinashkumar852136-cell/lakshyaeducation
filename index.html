@@ -15,7 +15,7 @@
                         sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
                     },
                     colors: {
-                        navy: { 950: '#060d21', 900: '#0f172a', 800: '#1e293b', 700: '#334155' },
+                        navy: { 950: '#060d21', 900: '#0a192f', 800: '#112240', 700: '#1d3557' },
                         gold: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
                     }
                 }
@@ -40,10 +40,10 @@
 </head>
 <body class="antialiased">
 
-    <!-- Print Container -->
+    <!-- Hidden Print Container -->
     <div id="print-area" class="hidden"></div>
 
-    <!-- Toast Notification -->
+    <!-- Toast Message Box -->
     <div id="toast" class="fixed bottom-5 right-5 z-[120] hidden">
         <div class="bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-gold-500/60 flex items-center gap-3">
             <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
@@ -51,13 +51,13 @@
         </div>
     </div>
 
-    <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+    <!-- ==================== EXECUTIVE HEADER ==================== -->
     <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-xl border-b border-navy-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Brand + Custom Logo Upload -->
+            <!-- Brand & Custom Logo Upload -->
             <div class="flex items-center gap-3">
                 <div class="relative group">
-                    <img id="brand-logo-img" src="https://placehold.co/100x100/f59e0b/0f172a?text=LE" alt="Logo" class="w-12 h-12 rounded-2xl object-cover border-2 border-gold-500 shadow-md bg-white">
+                    <img id="brand-logo-img" alt="Lakshya Education Logo" class="w-12 h-12 rounded-2xl object-cover border-2 border-gold-500 shadow-md bg-white">
                     <label for="logo-upload-input" title="अपना लोगो अपलोड करें" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center text-[11px] cursor-pointer shadow hover:bg-gold-400">
                         <i class="fa-solid fa-camera"></i>
                     </label>
@@ -66,7 +66,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">LAKSHYA <span class="text-gold-400">EDUCATION</span></h1>
-                        <span id="sync-status-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-400/30">LOCAL LIVE</span>
+                        <span class="px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[10px] font-extrabold border border-gold-400/30">OFFICE ERP</span>
                     </div>
                     <p class="text-[11px] text-slate-300">सरकारी नौकरी की तैयारी संस्थान • बायोडाटा, फीस एवं कार्यालय प्रबंधन</p>
                 </div>
@@ -85,7 +85,7 @@
                 </button>
             </div>
 
-            <!-- Year & Month Global Filter + Demo Reset -->
+            <!-- Year & Month Global Filter -->
             <div class="flex items-center gap-2">
                 <select id="global-year" onchange="renderAll()" class="bg-navy-950 border border-navy-700 text-white text-xs font-bold rounded-xl px-2.5 py-2 focus:outline-none">
                     <option value="ALL">सभी साल</option>
@@ -124,19 +124,16 @@
                     <i class="fa-solid fa-user-graduate"></i> स्टूडेंट्स बायोडाटा व ID
                 </button>
                 <button onclick="switchTab('fees')" id="nav-fees" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
-                    <i class="fa-solid fa-indian-rupee-sign"></i> फीस कलेक्शन
+                    <i class="fa-solid fa-indian-rupee-sign"></i> फीस कलेक्शन (Fees)
                 </button>
                 <button onclick="switchTab('teachers')" id="nav-teachers" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
                     <i class="fa-solid fa-chalkboard-user"></i> टीचर्स बायोडाटा व सैलरी
                 </button>
                 <button onclick="switchTab('batches')" id="nav-batches" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
-                    <i class="fa-solid fa-layer-group"></i> बैच मैनेजमेंट
+                    <i class="fa-solid fa-layer-group"></i> बैच मैनेजमेंट (Batches)
                 </button>
                 <button onclick="switchTab('expenses')" id="nav-expenses" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
-                    <i class="fa-solid fa-wallet"></i> खर्च व हिसाब (Expenses)
-                </button>
-                <button onclick="switchTab('cloud')" id="nav-cloud" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap cursor-pointer">
-                    <i class="fa-solid fa-cloud-arrow-up"></i> Cloud Sync (Firebase)
+                    <i class="fa-solid fa-wallet"></i> टेस्ट व खर्च (Tests & Expenses)
                 </button>
             </div>
         </nav>
@@ -148,7 +145,7 @@
         <!-- ==================== TAB 1: HOME DASHBOARD ==================== -->
         <section id="tab-home" class="tab-panel space-y-6">
             
-            <!-- 4 KPI Cards -->
+            <!-- 4 Financial KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
                     <div>
@@ -195,7 +192,7 @@
                 </div>
             </div>
 
-            <!-- Two Large Rectangular Branch Cards (Boys vs Girls Live Ratio) -->
+            <!-- Two Prominent Rectangular Branch Cards (Boys vs Girls Ratio) -->
             <div class="grid md:grid-cols-2 gap-6">
                 <!-- Branch 1 Rectangular Card -->
                 <div class="bg-white rounded-3xl shadow-md border-2 border-navy-900/10 overflow-hidden">
@@ -203,7 +200,7 @@
                         <div class="flex items-center gap-3">
                             <span class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 font-extrabold flex items-center justify-center">01</span>
                             <div>
-                                <span class="text-[11px] text-gold-400 font-bold uppercase">प्रथम शाखा (Branch 1)</span>
+                                <span class="text-[11px] text-gold-400 font-bold uppercase">ब्रांच 1 (Branch 1)</span>
                                 <h2 class="text-lg font-extrabold">पानी टंकी के पास</h2>
                             </div>
                         </div>
@@ -243,7 +240,7 @@
                         <div class="flex items-center gap-3">
                             <span class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 font-extrabold flex items-center justify-center">02</span>
                             <div>
-                                <span class="text-[11px] text-gold-400 font-bold uppercase">द्वितीय शाखा (Branch 2)</span>
+                                <span class="text-[11px] text-gold-400 font-bold uppercase">ब्रांच 2 (Branch 2)</span>
                                 <h2 class="text-lg font-extrabold">हाई स्कूल के पास</h2>
                             </div>
                         </div>
@@ -278,9 +275,9 @@
                 </div>
             </div>
 
-            <!-- BLINKING ALERTS PANEL (Fee Due Students + Teachers on Leave) -->
+            <!-- BLINKING ALERTS PANEL (Pending Fee Students + Teachers On Leave) -->
             <div class="grid lg:grid-cols-2 gap-6">
-                <!-- Blinking Pending Fees Alert -->
+                <!-- Blinking Fee Due Alert -->
                 <div class="bg-white rounded-3xl border-2 border-rose-200 shadow-sm p-5 space-y-3">
                     <div class="flex items-center justify-between border-b border-rose-100 pb-3">
                         <div class="flex items-center gap-2">
@@ -311,7 +308,7 @@
                 </div>
             </div>
 
-            <!-- WEEKLY TEST TOPPERS SHOWCASE ON HOME DASHBOARD -->
+            <!-- WEEKLY TEST TOPPERS SHOWCASE ON HOME PAGE -->
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
@@ -325,7 +322,7 @@
                 <div id="home-toppers-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
             </div>
 
-            <!-- SELECTED / PLACED STUDENTS (GOVT JOBS HALL OF FAME) ON HOME DASHBOARD -->
+            <!-- SELECTED / PLACED STUDENTS (GOVT JOBS HALL OF FAME) -->
             <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 rounded-3xl p-6 text-white shadow-xl space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
                     <div>
@@ -423,7 +420,7 @@
                             <input type="text" id="st-address" required placeholder="ग्राम / मोहल्ला, पोस्ट, जिला" class="w-full px-3 py-2 rounded-xl border border-slate-300">
                         </div>
                         <div class="flex items-center gap-3 pt-1">
-                            <img id="st-preview" src="https://placehold.co/100x100/0f172a/f59e0b?text=Photo" class="w-14 h-14 rounded-xl object-cover border shrink-0">
+                            <img id="st-preview" class="w-14 h-14 rounded-xl object-cover border shrink-0 bg-slate-100">
                             <div class="flex-1">
                                 <label class="block font-bold text-slate-700 mb-1">पासपोर्ट फोटो अपलोड करें</label>
                                 <input type="file" accept="image/*" onchange="readImageFile(event, 'st-preview', 'st')" class="w-full text-xs">
@@ -552,9 +549,9 @@
                             <div>
                                 <label class="block font-bold text-slate-700 mb-1">शाखा *</label>
                                 <select id="tc-branch" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-slate-50 font-bold">
-                                    <option value="दोनों शाखाएं">दोनों शाखाएं</option>
                                     <option value="पानी टंकी के पास">पानी टंकी के पास</option>
                                     <option value="हाई स्कूल के पास">हाई स्कूल के पास</option>
+                                    <option value="दोनों शाखाएं">दोनों शाखाएं</option>
                                 </select>
                             </div>
                             <div>
@@ -567,7 +564,7 @@
                             <input type="text" id="tc-address" required placeholder="स्थायी पता" class="w-full px-3 py-2 rounded-xl border border-slate-300">
                         </div>
                         <div class="flex items-center gap-3 pt-1">
-                            <img id="tc-preview" src="https://placehold.co/100x100/0f172a/f59e0b?text=Teacher" class="w-14 h-14 rounded-xl object-cover border shrink-0">
+                            <img id="tc-preview" class="w-14 h-14 rounded-xl object-cover border shrink-0 bg-slate-100">
                             <div class="flex-1">
                                 <label class="block font-bold text-slate-700 mb-1">फोटो अपलोड करें</label>
                                 <input type="file" accept="image/*" onchange="readImageFile(event, 'tc-preview', 'tc')" class="w-full text-xs">
@@ -639,7 +636,7 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 6: EXPENSES & FINANCIAL SUMMARY ==================== -->
+        <!-- ==================== TAB 6: TESTS & EXPENSES ==================== -->
         <section id="tab-expenses" class="tab-panel hidden space-y-6">
             <div class="grid lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-4 bg-white p-5 rounded-3xl border border-slate-200 shadow-sm h-fit space-y-4">
@@ -700,7 +697,12 @@
                             <div id="ex-sum-net" class="text-lg font-extrabold text-navy-950">₹0</div>
                         </div>
                     </div>
-                    <h3 class="font-extrabold text-navy-950 text-base">कुल खर्च व सैलरी भुगतान रजिस्टर</h3>
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-extrabold text-navy-950 text-base">कुल खर्च व सैलरी भुगतान रजिस्टर</h3>
+                        <button onclick="openModal('add-topper-modal')" class="px-3 py-1.5 rounded-xl bg-navy-900 text-gold-400 text-xs font-extrabold cursor-pointer">
+                            + टेस्ट रिजल्ट जोड़ें
+                        </button>
+                    </div>
                     <div class="overflow-x-auto max-h-[520px]">
                         <table class="w-full text-left border-collapse text-xs sm:text-sm">
                             <thead class="bg-slate-100 text-slate-700">
@@ -714,43 +716,6 @@
                             </thead>
                             <tbody id="expenses-tbody" class="divide-y divide-slate-100"></tbody>
                         </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TAB 7: CLOUD SYNC (FIREBASE MULTI-PHONE) ==================== -->
-        <section id="tab-cloud" class="tab-panel hidden space-y-6">
-            <div class="max-w-2xl mx-auto bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-                <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-gold-600 flex items-center justify-center text-2xl">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-extrabold text-navy-950">Firebase Cloud Sync (सभी फ़ोन में लाइव डेटा)</h3>
-                        <p class="text-xs text-slate-500">यहाँ अपना Firebase Realtime Database URL पेस्ट करके क्लाइंट व टीम के सभी मोबाइल पर एक साथ डेटा सिंक करें</p>
-                    </div>
-                </div>
-                <div class="space-y-3 text-xs sm:text-sm">
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">Firebase Realtime Database URL *</label>
-                        <input type="url" id="fb-db-url" placeholder="https://lakshya-education-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs">
-                    </div>
-                    <div class="flex flex-wrap gap-3 pt-1">
-                        <button onclick="saveFirebaseUrl()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs sm:text-sm cursor-pointer shadow">
-                            <i class="fa-solid fa-link mr-1.5"></i>Save & Sync Now
-                        </button>
-                        <button onclick="pushToCloud()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm cursor-pointer">
-                            <i class="fa-solid fa-upload mr-1.5"></i>Push Local Data to Cloud
-                        </button>
-                        <button onclick="pullFromCloud()" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs sm:text-sm cursor-pointer">
-                            <i class="fa-solid fa-download mr-1.5"></i>Pull Latest Data
-                        </button>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
-                        <p class="font-bold text-navy-950">कैसे कनेक्ट करें:</p>
-                        <p>1. Firebase Console में नया प्रोजेक्ट बनाकर <strong>Realtime Database</strong> (Test Mode) चालू करें।</p>
-                        <p>2. ऊपर दिखने वाला Database URL कॉपी करके यहाँ पेस्ट करें और <strong>Save & Sync Now</strong> दबाएं।</p>
                     </div>
                 </div>
             </div>
@@ -823,7 +788,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
-                    <img id="sel-preview" src="https://placehold.co/100x100/0f172a/f59e0b?text=Job" class="w-14 h-14 rounded-xl object-cover border shrink-0">
+                    <img id="sel-preview" class="w-14 h-14 rounded-xl object-cover border shrink-0 bg-slate-100">
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">फोटो अपलोड करें</label>
                         <input type="file" accept="image/*" onchange="readImageFile(event, 'sel-preview', 'sel')" class="w-full text-xs">
@@ -950,37 +915,131 @@
 
     <!-- ==================== COMPLETE STANDALONE JAVASCRIPT ENGINE ==================== -->
     <script>
-        const DB_KEY = 'lakshya_exec_erp_v6';
-        const LOGO_KEY = 'lakshya_exec_logo_v6';
-        const FB_URL_KEY = 'lakshya_fb_url_v6';
+        const DB_KEY = 'lakshya_exec_erp_v7_portraits';
+        const LOGO_KEY = 'lakshya_exec_logo_v7';
         let currentBranch = 'ALL';
         let feeStatusFilter = 'ALL';
         let activeMsgRecipient = null;
+
+        // ==================== PROGRAMMATIC REALISTIC INDIAN PORTRAIT AVATAR ENGINE ====================
+        function generateIndianPortrait(seed, isFemale, isFaculty) {
+            const skinTones = ['#f3c5a2', '#eab38c', '#d89b72', '#c6865c', '#e5ae86', '#f0bfa0'];
+            const bgGradients = isFaculty
+                ? [['#0a192f', '#1d3557'], ['#1e293b', '#334155'], ['#0f172a', '#1e3a8a'], ['#14532d', '#064e3b'], ['#4c1d95', '#1e1b4b']]
+                : [['#e0f2fe', '#bae6fd'], ['#fef3c7', '#fde68a'], ['#fce7f3', '#fbcfe8'], ['#dcfce7', '#bbf7d0'], ['#ede9fe', '#ddd6fe']];
+            const shirtColors = isFaculty
+                ? ['#1e3a8a', '#0f172a', '#7c2d12', '#065f46', '#3730a3', '#831843']
+                : ['#2563eb', '#0d9488', '#d97706', '#db2777', '#4f46e5', '#059669', '#dc2626', '#7c3aed'];
+            const hairColors = ['#18181b', '#27272a', '#09090b', '#1c1917'];
+
+            const skin = skinTones[seed % skinTones.length];
+            const bg = bgGradients[seed % bgGradients.length];
+            const shirt = shirtColors[(seed * 3) % shirtColors.length];
+            const hair = hairColors[seed % hairColors.length];
+            const hasGlasses = isFaculty ? (seed % 2 === 0) : (seed % 5 === 0);
+            const hairStyle = seed % 3;
+
+            let backHair = '';
+            let frontHair = '';
+            let accessory = '';
+
+            if (isFemale) {
+                backHair = `<path d="M26 52 Q22 92 32 108 L88 108 Q98 92 94 52 Z" fill="${hair}"/>`;
+                if (hairStyle === 0) {
+                    frontHair = `<path d="M32 50 C32 24, 88 24, 88 50 C82 34, 62 32, 32 50 Z" fill="${hair}"/>`;
+                } else if (hairStyle === 1) {
+                    frontHair = `<path d="M32 50 C32 24, 88 24, 88 50 C70 36, 48 36, 32 50 Z" fill="${hair}"/><circle cx="60" cy="21" r="10" fill="${hair}"/>`;
+                } else {
+                    frontHair = `<path d="M32 50 C32 24, 88 24, 88 50 C78 30, 42 30, 32 50 Z" fill="${hair}"/>`;
+                }
+                accessory += `<circle cx="60" cy="51" r="1.7" fill="#dc2626"/>`;
+                accessory += `<circle cx="34" cy="64" r="2.2" fill="#fbbf24"/><circle cx="86" cy="64" r="2.2" fill="#fbbf24"/>`;
+            } else {
+                if (hairStyle === 0) {
+                    frontHair = `<path d="M32 48 C30 22, 90 22, 88 48 C84 35, 72 30, 60 32 C48 30, 36 35, 32 48 Z" fill="${hair}"/>`;
+                } else if (hairStyle === 1) {
+                    frontHair = `<path d="M32 48 C30 20, 92 22, 88 48 C82 30, 50 28, 32 48 Z" fill="${hair}"/>`;
+                } else {
+                    frontHair = `<path d="M33 48 C33 23, 87 23, 87 48 C76 34, 44 34, 33 48 Z" fill="${hair}"/>`;
+                }
+                if (isFaculty && seed % 3 === 1) {
+                    accessory += `<path d="M41 68 Q60 85 79 68 Q75 82 60 84 Q45 82 41 68 Z" fill="${hair}" opacity="0.85"/>`;
+                }
+            }
+
+            if (hasGlasses) {
+                accessory += `
+                    <rect x="41" y="51" width="15" height="10" rx="3" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="64" y="51" width="15" height="10" rx="3" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <line x1="56" y1="55" x2="64" y2="55" stroke="#1e293b" stroke-width="2"/>
+                `;
+            }
+
+            const collar = isFemale
+                ? `<path d="M22 120 Q26 92 48 89 L60 102 L72 89 Q94 92 98 120 Z" fill="${shirt}"/><path d="M48 89 L60 102 L72 89" fill="none" stroke="#fbbf24" stroke-width="2"/>`
+                : `<path d="M20 120 Q24 91 47 88 L60 104 L73 88 Q96 91 100 120 Z" fill="${shirt}"/><polygon points="47,88 60,104 51,106 43,92" fill="#ffffff" opacity="0.9"/><polygon points="73,88 60,104 69,106 77,92" fill="#ffffff" opacity="0.9"/>${isFaculty ? '<polygon points="58,103 62,103 63,120 57,120" fill="#f59e0b"/>' : ''}`;
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="150" height="150">
+                <defs>
+                    <linearGradient id="g${seed}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="${bg[0]}"/>
+                        <stop offset="100%" stop-color="${bg[1]}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="120" height="120" rx="20" fill="url(#g${seed})"/>
+                ${backHair}
+                <rect x="51" y="74" width="18" height="18" rx="6" fill="${skin}"/>
+                ${collar}
+                <circle cx="34" cy="58" r="5" fill="${skin}"/>
+                <circle cx="86" cy="58" r="5" fill="${skin}"/>
+                <path d="M35 48 C35 28, 85 28, 85 48 C85 70, 74 82, 60 82 C46 82, 35 70, 35 48 Z" fill="${skin}"/>
+                <path d="M43 49 Q49 46 54 49" fill="none" stroke="${hair}" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M66 49 Q71 46 77 49" fill="none" stroke="${hair}" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="49" cy="55" r="2.7" fill="#18181b"/><circle cx="49.8" cy="54.2" r="0.8" fill="#ffffff"/>
+                <circle cx="71" cy="55" r="2.7" fill="#18181b"/><circle cx="71.8" cy="54.2" r="0.8" fill="#ffffff"/>
+                <path d="M60 56 L58 64 L62 64" fill="none" stroke="#b47b56" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M52 70 Q60 76 68 70" fill="none" stroke="#991b1b" stroke-width="2.2" stroke-linecap="round"/>
+                ${frontHair}
+                ${accessory}
+            </svg>`;
+
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        function getDefaultLogoSvg() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+                <rect width="100" height="100" rx="22" fill="#0a192f"/>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#f59e0b" stroke-width="4"/>
+                <text x="50" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="#f59e0b">LE</text>
+            </svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
         let tempPhotos = {
-            st: 'https://placehold.co/150x150/0f172a/f59e0b?text=Student',
-            tc: 'https://placehold.co/150x150/0f172a/f59e0b?text=Faculty',
-            sel: 'https://placehold.co/150x150/0f172a/f59e0b?text=Job',
+            st: generateIndianPortrait(101, false, false),
+            tc: generateIndianPortrait(201, false, true),
+            sel: generateIndianPortrait(301, false, false),
             edit: ''
         };
 
         function buildRichDemoData() {
             const teachers = [
-                { id: 'TCH-01', name: 'Er. राकेश कुमार', father: 'श्री देवेंद्र प्रसाद', dob: '1989-04-12', subject: 'Maths & Advanced', qual: 'B.Tech (NIT Patna)', exp: '9 वर्ष', mobile: '9835010001', address: 'स्टेशन रोड, वार्ड नं 04', branch: 'दोनों शाखाएं', salary: 25000, onLeave: false, photo: 'https://placehold.co/150x150/0f172a/f59e0b?text=Rakesh' },
-                { id: 'TCH-02', name: 'प्रो. अमित सिन्हा', father: 'श्री राजकिशोर सिन्हा', dob: '1987-11-20', subject: 'GK / GS & History', qual: 'M.A. History, NET', exp: '11 वर्ष', mobile: '9835010002', address: 'पानी टंकी चौक, मुख्य मार्ग', branch: 'पानी टंकी के पास', salary: 22000, onLeave: false, photo: 'https://placehold.co/150x150/1e293b/f59e0b?text=Amit' },
-                { id: 'TCH-03', name: 'पूजा कुमारी मैम', father: 'श्री विनोद कुमार सिंह', dob: '1993-07-08', subject: 'General Science', qual: 'M.Sc. Physics', exp: '6 वर्ष', mobile: '9835010003', address: 'हाई स्कूल कॉलोनी, गली 2', branch: 'हाई स्कूल के पास', salary: 20000, onLeave: true, photo: 'https://placehold.co/150x150/831843/ffffff?text=Pooja' },
-                { id: 'TCH-04', name: 'संदीप वर्मा सर', father: 'श्री हरिशंकर वर्मा', dob: '1991-02-18', subject: 'Reasoning & Logic', qual: 'M.Sc. Mathematics', exp: '8 वर्ष', mobile: '9835010004', address: 'गांधी नगर, वार्ड 09', branch: 'दोनों शाखाएं', salary: 21000, onLeave: false, photo: 'https://placehold.co/150x150/0f172a/f59e0b?text=Sandeep' },
-                { id: 'TCH-05', name: 'नेहा शर्मा मैम', father: 'श्री सुभाष चंद्र शर्मा', dob: '1994-09-25', subject: 'English & Grammar', qual: 'M.A. English, B.Ed', exp: '5 वर्ष', mobile: '9835010005', address: 'सिविल लाइन्स, वार्ड 02', branch: 'पानी टंकी के पास', salary: 18000, onLeave: false, photo: 'https://placehold.co/150x150/1e3a8a/ffffff?text=Neha' },
-                { id: 'TCH-06', name: 'डॉ. मनोज तिवारी', father: 'श्री कृपाशंकर तिवारी', dob: '1985-06-14', subject: 'Polity & Economy', qual: 'Ph.D. Political Science', exp: '12 वर्ष', mobile: '9835010006', address: 'शास्त्री नगर, हाई स्कूल के पास', branch: 'हाई स्कूल के पास', salary: 23000, onLeave: true, photo: 'https://placehold.co/150x150/7c2d12/f59e0b?text=Manoj' },
-                { id: 'TCH-07', name: 'विकास यादव सर', father: 'श्री रामचंद्र यादव', dob: '1992-01-30', subject: 'Bihar Special & Current', qual: 'BPSC Mains Qualified', exp: '7 वर्ष', mobile: '9835010007', address: 'आदर्श नगर, पानी टंकी रोड', branch: 'पानी टंकी के पास', salary: 19000, onLeave: false, photo: 'https://placehold.co/150x150/064e3b/f59e0b?text=Vikas' },
-                { id: 'TCH-08', name: 'अंकिता सिंह मैम', father: 'श्री विजय बहादुर सिंह', dob: '1995-03-19', subject: 'Hindi & Essay', qual: 'M.A. Hindi, B.Ed', exp: '4 वर्ष', mobile: '9835010008', address: 'नेहरू चौक, वार्ड 06', branch: 'हाई स्कूल के पास', salary: 17000, onLeave: false, photo: 'https://placehold.co/150x150/581c87/ffffff?text=Ankita' },
-                { id: 'TCH-09', name: 'प्रशांत झा सर', father: 'श्री अमरनाथ झा', dob: '1990-12-05', subject: 'Geography & Env.', qual: 'M.A. Geography', exp: '8 वर्ष', mobile: '9835010009', address: 'विद्यापति नगर, वार्ड 11', branch: 'दोनों शाखाएं', salary: 19500, onLeave: false, photo: 'https://placehold.co/150x150/1e293b/f59e0b?text=Prashant' },
-                { id: 'TCH-10', name: 'दीपक कुमार सर', father: 'श्री महेश प्रसाद', dob: '1993-10-11', subject: 'Computer & CBT Lab', qual: 'MCA', exp: '6 वर्ष', mobile: '9835010010', address: 'कॉलेज रोड, हाई स्कूल के पास', branch: 'हाई स्कूल के पास', salary: 16000, onLeave: false, photo: 'https://placehold.co/150x150/0c4a6e/f59e0b?text=Deepak' }
+                { id: 'TCH-01', name: 'Er. राकेश कुमार', father: 'श्री देवेंद्र प्रसाद', gender: 'Male', dob: '1989-04-12', subject: 'Maths & Advanced', qual: 'B.Tech (NIT Patna)', exp: '9 वर्ष', mobile: '9835010001', address: 'स्टेशन रोड, वार्ड नं 04', branch: 'पानी टंकी के पास', salary: 25000, salaryPaid: true, onLeave: false, photo: generateIndianPortrait(11, false, true) },
+                { id: 'TCH-02', name: 'प्रो. अमित सिन्हा', father: 'श्री राजकिशोर सिन्हा', gender: 'Male', dob: '1987-11-20', subject: 'GK / GS & History', qual: 'M.A. History, NET', exp: '11 वर्ष', mobile: '9835010002', address: 'पानी टंकी चौक, मुख्य मार्ग', branch: 'पानी टंकी के पास', salary: 22000, salaryPaid: true, onLeave: false, photo: generateIndianPortrait(12, false, true) },
+                { id: 'TCH-03', name: 'पूजा कुमारी मैम', father: 'श्री विनोद कुमार सिंह', gender: 'Female', dob: '1993-07-08', subject: 'General Science', qual: 'M.Sc. Physics', exp: '6 वर्ष', mobile: '9835010003', address: 'हाई स्कूल कॉलोनी, गली 2', branch: 'हाई स्कूल के पास', salary: 20000, salaryPaid: false, onLeave: true, photo: generateIndianPortrait(13, true, true) },
+                { id: 'TCH-04', name: 'संदीप वर्मा सर', father: 'श्री हरिशंकर वर्मा', gender: 'Male', dob: '1991-02-18', subject: 'Reasoning & Logic', qual: 'M.Sc. Mathematics', exp: '8 वर्ष', mobile: '9835010004', address: 'गांधी नगर, वार्ड 09', branch: 'पानी टंकी के पास', salary: 21000, salaryPaid: true, onLeave: false, photo: generateIndianPortrait(14, false, true) },
+                { id: 'TCH-05', name: 'नेहा शर्मा मैम', father: 'श्री सुभाष चंद्र शर्मा', gender: 'Female', dob: '1994-09-25', subject: 'English & Grammar', qual: 'M.A. English, B.Ed', exp: '5 वर्ष', mobile: '9835010005', address: 'सिविल लाइन्स, वार्ड 02', branch: 'पानी टंकी के पास', salary: 18000, salaryPaid: false, onLeave: false, photo: generateIndianPortrait(15, true, true) },
+                { id: 'TCH-06', name: 'डॉ. मनोज तिवारी', father: 'श्री कृपाशंकर तिवारी', gender: 'Male', dob: '1985-06-14', subject: 'Polity & Economy', qual: 'Ph.D. Political Science', exp: '12 वर्ष', mobile: '9835010006', address: 'शास्त्री नगर, हाई स्कूल के पास', branch: 'हाई स्कूल के पास', salary: 23000, salaryPaid: true, onLeave: true, photo: generateIndianPortrait(16, false, true) },
+                { id: 'TCH-07', name: 'विकास यादव सर', father: 'श्री रामचंद्र यादव', gender: 'Male', dob: '1992-01-30', subject: 'Bihar Special & Current', qual: 'BPSC Mains Qualified', exp: '7 वर्ष', mobile: '9835010007', address: 'आदर्श नगर, पानी टंकी रोड', branch: 'पानी टंकी के पास', salary: 19000, salaryPaid: true, onLeave: false, photo: generateIndianPortrait(17, false, true) },
+                { id: 'TCH-08', name: 'अंकिता सिंह मैम', father: 'श्री विजय बहादुर सिंह', gender: 'Female', dob: '1995-03-19', subject: 'Hindi & Essay', qual: 'M.A. Hindi, B.Ed', exp: '4 वर्ष', mobile: '9835010008', address: 'नेहरू चौक, वार्ड 06', branch: 'हाई स्कूल के पास', salary: 17000, salaryPaid: false, onLeave: false, photo: generateIndianPortrait(18, true, true) },
+                { id: 'TCH-09', name: 'प्रशांत झा सर', father: 'श्री अमरनाथ झा', gender: 'Male', dob: '1990-12-05', subject: 'Geography & Env.', qual: 'M.A. Geography', exp: '8 वर्ष', mobile: '9835010009', address: 'विद्यापति नगर, वार्ड 11', branch: 'हाई स्कूल के पास', salary: 19500, salaryPaid: true, onLeave: false, photo: generateIndianPortrait(19, false, true) },
+                { id: 'TCH-10', name: 'दीपक कुमार सर', father: 'श्री महेश प्रसाद', gender: 'Male', dob: '1993-10-11', subject: 'Computer & CBT Lab', qual: 'MCA', exp: '6 वर्ष', mobile: '9835010010', address: 'कॉलेज रोड, हाई स्कूल के पास', branch: 'हाई स्कूल के पास', salary: 16000, salaryPaid: false, onLeave: false, photo: generateIndianPortrait(20, false, true) }
             ];
 
             const batches = [
                 { id: 'BAT-01', name: 'Bihar Police & Daroga Target 2026', branch: 'पानी टंकी के पास', startDate: '2026-01-15', timing: '07:00 AM - 10:00 AM', fee: 3500, teacherIds: ['TCH-01', 'TCH-02', 'TCH-07'] },
                 { id: 'BAT-02', name: 'SSC GD & CGL Foundation Batch', branch: 'पानी टंकी के पास', startDate: '2026-02-10', timing: '10:30 AM - 01:30 PM', fee: 4000, teacherIds: ['TCH-01', 'TCH-04', 'TCH-05'] },
-                { id: 'BAT-03', name: 'Railway NTPC & Group-D Special', branch: 'हाई स्कूल के पास', startDate: '2026-01-20', timing: '07:30 AM - 10:30 AM', fee: 3800, teacherIds: ['TCH-01', 'TCH-03', 'TCH-04'] },
+                { id: 'BAT-03', name: 'Railway NTPC & Group-D Special', branch: 'हाई स्कूल के पास', startDate: '2026-01-20', timing: '07:30 AM - 10:30 AM', fee: 3800, teacherIds: ['TCH-03', 'TCH-09', 'TCH-10'] },
                 { id: 'BAT-04', name: 'BSSC Inter Level & Sachivalaya', branch: 'हाई स्कूल के पास', startDate: '2026-03-05', timing: '03:00 PM - 06:00 PM', fee: 3200, teacherIds: ['TCH-06', 'TCH-08', 'TCH-09'] }
             ];
 
@@ -996,7 +1055,7 @@
                 const isGirl = i % 5 === 2 || i % 5 === 4;
                 const gender = isGirl ? 'Girl' : 'Boy';
                 const name = isGirl ? girlNames[gIdx++ % girlNames.length] : boyNames[bIdx++ % boyNames.length];
-                const branch = i <= 26 ? 'पानी टंकी के पास' : 'हाई स्कूल के पास';
+                const branch = i <= 25 ? 'पानी टंकी के पास' : 'हाई स्कूल के पास';
                 const batch = branch === 'पानी टंकी के पास' ? (i % 2 === 0 ? batches[0] : batches[1]) : (i % 2 === 0 ? batches[2] : batches[3]);
                 const monthStr = String((i % 11) + 1).padStart(2, '0');
                 const joinDate = `2026-${monthStr}-${String((i % 25) + 1).padStart(2, '0')}`;
@@ -1015,7 +1074,7 @@
                     dob: `${dobYear}-${dobMonth}-${dobDay}`,
                     qualification: quals[i % quals.length],
                     aadhaarLast4: String(1234 + i * 7).slice(-4),
-                    lastTestScore: `${72 + (i % 25)} / 100`,
+                    lastTestScore: `${74 + (i % 24)} / 100`,
                     mobile: '98' + String(10000000 + i * 13579).slice(0, 8),
                     gender,
                     branch,
@@ -1024,32 +1083,32 @@
                     paidFee,
                     joinDate,
                     address: branch === 'पानी टंकी के पास' ? 'ग्राम- रामपुर, पानी टंकी चौक, वार्ड ' + ((i % 12) + 1) : 'ग्राम- सोनबरसा, हाई स्कूल रोड, वार्ड ' + ((i % 10) + 1),
-                    photo: `https://placehold.co/150x150/${isGirl ? '831843' : '0f172a'}/f59e0b?text=${encodeURIComponent(name.split(' ')[0])}`,
+                    photo: generateIndianPortrait(30 + i, isGirl, false),
                     payments: [{ amount: paidFee, date: joinDate }]
                 });
             }
 
             const tests = [
-                { id: 'TST-01', date: '2026-03-15', name: 'Bihar Police Full OMR Mock #05', studentId: 'LE-PT-1001', score: '94 / 100', rank: 'Rank #1' },
-                { id: 'TST-02', date: '2026-03-22', name: 'Railway NTPC CBT Speed Test #03', studentId: 'LE-HS-1027', score: '91 / 100', rank: 'Rank #1' },
-                { id: 'TST-03', date: '2026-04-05', name: 'SSC GD & Reasoning Maha-Test', studentId: 'LE-PT-1002', score: '148 / 160', rank: 'Rank #1' },
-                { id: 'TST-04', date: '2026-04-19', name: 'BSSC GK & Bihar Special Test', studentId: 'LE-HS-1029', score: '96 / 100', rank: 'Rank #1' }
+                { id: 'TST-01', date: '2026-03-15', name: 'Bihar Police Full OMR Mock #05', studentId: 'LE-PT-1001', score: '96 / 100', rank: 'Rank #1' },
+                { id: 'TST-02', date: '2026-03-22', name: 'Railway NTPC CBT Speed Test #03', studentId: 'LE-HS-1027', score: '93 / 100', rank: 'Rank #1' },
+                { id: 'TST-03', date: '2026-04-05', name: 'SSC GD & Reasoning Maha-Test', studentId: 'LE-PT-1002', score: '152 / 160', rank: 'Rank #1' },
+                { id: 'TST-04', date: '2026-04-19', name: 'BSSC GK & Bihar Special Test', studentId: 'LE-HS-1029', score: '95 / 100', rank: 'Rank #1' }
             ];
 
             const expenses = [
                 { id: 'EXP-01', type: 'Teacher Salary', title: 'Er. राकेश कुमार (मासिक वेतन)', amount: 25000, date: '2026-02-05', branch: 'पानी टंकी के पास' },
                 { id: 'EXP-02', type: 'Teacher Salary', title: 'प्रो. अमित सिन्हा (मासिक वेतन)', amount: 22000, date: '2026-03-05', branch: 'पानी टंकी के पास' },
-                { id: 'EXP-03', type: 'Teacher Salary', title: 'संदीप वर्मा सर (मासिक वेतन)', amount: 21000, date: '2026-04-05', branch: 'हाई स्कूल के पास' },
+                { id: 'EXP-03', type: 'Teacher Salary', title: 'संदीप वर्मा सर (मासिक वेतन)', amount: 21000, date: '2026-04-05', branch: 'पानी टंकी के पास' },
                 { id: 'EXP-04', type: 'Building Rent', title: 'पानी टंकी कैंपस किराया', amount: 12000, date: '2026-03-10', branch: 'पानी टंकी के पास' },
                 { id: 'EXP-05', type: 'Building Rent', title: 'हाई स्कूल कैंपस किराया', amount: 10000, date: '2026-04-10', branch: 'हाई स्कूल के पास' },
-                { id: 'EXP-06', type: 'Printing & Notes', title: 'OMR शीट एवं GK बुकलेट प्रिंटिंग', amount: 6500, date: '2026-05-12', branch: 'पानी टंकी के पास' }
+                { id: 'EXP-06', type: 'Printing & Notes', title: 'OMR शीट एवं GK बुकलेट प्रिंटिंग', amount: 6500, date: '2026-05-12', branch: 'हाई स्कूल के पास' }
             ];
 
             const selectedStudents = [
-                { id: 'SEL-01', name: 'रवि शंकर कुमार', post: 'Bihar Police Constable', branch: 'पानी टंकी के पास', year: '2025', photo: 'https://placehold.co/150x150/064e3b/f59e0b?text=Ravi' },
-                { id: 'SEL-02', name: 'सुप्रिया कुमारी', post: 'SSC GD (CISF)', branch: 'हाई स्कूल के पास', year: '2025', photo: 'https://placehold.co/150x150/1e3a8a/f59e0b?text=Supriya' },
-                { id: 'SEL-03', name: 'मनीष कुमार यादव', post: 'Railway Group-D (Technician)', branch: 'पानी टंकी के पास', year: '2026', photo: 'https://placehold.co/150x150/0f172a/f59e0b?text=Manish' },
-                { id: 'SEL-04', name: 'अंकिता राज', post: 'Bihar Daroga (SI)', branch: 'हाई स्कूल के पास', year: '2026', photo: 'https://placehold.co/150x150/831843/f59e0b?text=Ankita' }
+                { id: 'SEL-01', name: 'रवि शंकर कुमार', post: 'Bihar Police Constable', branch: 'पानी टंकी के पास', year: '2025', photo: generateIndianPortrait(91, false, false) },
+                { id: 'SEL-02', name: 'सुप्रिया कुमारी', post: 'SSC GD (CISF)', branch: 'हाई स्कूल के पास', year: '2025', photo: generateIndianPortrait(92, true, false) },
+                { id: 'SEL-03', name: 'मनीष कुमार यादव', post: 'Railway Group-D (Technician)', branch: 'पानी टंकी के पास', year: '2026', photo: generateIndianPortrait(93, false, false) },
+                { id: 'SEL-04', name: 'अंकिता राज', post: 'Bihar Daroga (SI)', branch: 'हाई स्कूल के पास', year: '2026', photo: generateIndianPortrait(94, true, false) }
             ];
 
             return { teachers, batches, students, tests, expenses, selectedStudents };
@@ -1069,14 +1128,6 @@
 
         function saveDB() {
             try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { toast('Storage Full!'); }
-            const fbUrl = localStorage.getItem(FB_URL_KEY);
-            if (fbUrl) {
-                fetch(fbUrl.replace(/\/$/, '') + '/lakshya_erp.json', {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(db)
-                }).catch(() => {});
-            }
         }
 
         function resetDemoData() {
@@ -1105,43 +1156,7 @@
             m.classList.remove('flex');
         }
 
-        // ==================== CLOUD SYNC (FIREBASE REST) ====================
-        function saveFirebaseUrl() {
-            const url = document.getElementById('fb-db-url').value.trim();
-            if (!url) { toast('कृपया सही Firebase URL दर्ज करें!'); return; }
-            localStorage.setItem(FB_URL_KEY, url);
-            document.getElementById('sync-status-badge').textContent = 'CLOUD SYNCED';
-            pushToCloud();
-        }
-
-        function pushToCloud() {
-            const fbUrl = localStorage.getItem(FB_URL_KEY);
-            if (!fbUrl) { toast('पहले Firebase URL सेव करें!'); return; }
-            fetch(fbUrl.replace(/\/$/, '') + '/lakshya_erp.json', {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(db)
-            }).then(() => toast('सारा डेटा Cloud पर सिंक हो गया!')).catch(() => toast('Cloud कनेक्शन त्रुटि!'));
-        }
-
-        function pullFromCloud() {
-            const fbUrl = localStorage.getItem(FB_URL_KEY);
-            if (!fbUrl) { toast('पहले Firebase URL सेव करें!'); return; }
-            fetch(fbUrl.replace(/\/$/, '') + '/lakshya_erp.json')
-                .then(r => r.json())
-                .then(data => {
-                    if (data && data.students) {
-                        db = data;
-                        localStorage.setItem(DB_KEY, JSON.stringify(db));
-                        renderAll();
-                        toast('Cloud से नवीनतम डेटा लोड हो गया!');
-                    } else {
-                        toast('Cloud पर अभी कोई डेटा नहीं है।');
-                    }
-                }).catch(() => toast('Cloud डेटा पढ़ने में त्रुटि!'));
-        }
-
-        // ==================== CUSTOM LOGO UPLOAD ====================
+        // ==================== CUSTOM LOGO & IMAGE UPLOAD ====================
         function handleLogoUpload(e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -1156,7 +1171,7 @@
         }
 
         function getBrandLogo() {
-            return localStorage.getItem(LOGO_KEY) || 'https://placehold.co/100x100/f59e0b/0f172a?text=LE';
+            return localStorage.getItem(LOGO_KEY) || getDefaultLogoSvg();
         }
 
         function readImageFile(e, previewId, key) {
@@ -1173,7 +1188,7 @@
                     else { if (h > max) { w *= max / h; h = max; } }
                     canvas.width = w; canvas.height = h;
                     canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    const compressed = canvas.toDataURL('image/jpeg', 0.82);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.85);
                     const prevEl = document.getElementById(previewId);
                     if (prevEl) prevEl.src = compressed;
                     tempPhotos[key] = compressed;
@@ -1238,7 +1253,7 @@
             document.getElementById('biodata-modal-title').textContent = `स्टूडेंट बायोडाटा — ${s.name}`;
             document.getElementById('biodata-modal-body').innerHTML = `
                 <div class="bg-gradient-to-r from-navy-950 to-navy-800 rounded-2xl p-4 text-white flex flex-col sm:flex-row items-center gap-4">
-                    <img src="${s.photo}" class="w-24 h-24 rounded-2xl object-cover border-2 border-gold-400 shadow-lg shrink-0">
+                    <img src="${s.photo}" class="w-24 h-24 rounded-2xl object-cover border-2 border-gold-400 shadow-lg shrink-0 bg-white">
                     <div class="text-center sm:text-left flex-1">
                         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold">${s.id}</span>
@@ -1323,7 +1338,7 @@
             document.getElementById('biodata-modal-title').textContent = `शिक्षक बायोडाटा — ${t.name}`;
             document.getElementById('biodata-modal-body').innerHTML = `
                 <div class="bg-gradient-to-r from-navy-950 to-navy-800 rounded-2xl p-4 text-white flex flex-col sm:flex-row items-center gap-4">
-                    <img src="${t.photo}" class="w-24 h-24 rounded-2xl object-cover border-2 border-gold-400 shadow-lg shrink-0">
+                    <img src="${t.photo}" class="w-24 h-24 rounded-2xl object-cover border-2 border-gold-400 shadow-lg shrink-0 bg-white">
                     <div class="text-center sm:text-left flex-1">
                         <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold">${t.id}</span>
@@ -1421,7 +1436,7 @@
                     <input type="hidden" id="ed-type" value="student">
                     <input type="hidden" id="ed-id" value="${s.id}">
                     <div class="flex items-center gap-3">
-                        <img id="ed-preview" src="${s.photo}" class="w-16 h-16 rounded-2xl object-cover border">
+                        <img id="ed-preview" src="${s.photo}" class="w-16 h-16 rounded-2xl object-cover border bg-white">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">फोटो बदलें</label>
                             <input type="file" accept="image/*" onchange="readImageFile(event, 'ed-preview', 'edit')" class="text-xs">
@@ -1451,7 +1466,7 @@
                     <input type="hidden" id="ed-type" value="teacher">
                     <input type="hidden" id="ed-id" value="${t.id}">
                     <div class="flex items-center gap-3">
-                        <img id="ed-preview" src="${t.photo}" class="w-16 h-16 rounded-2xl object-cover border">
+                        <img id="ed-preview" src="${t.photo}" class="w-16 h-16 rounded-2xl object-cover border bg-white">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">फोटो बदलें</label>
                             <input type="file" accept="image/*" onchange="readImageFile(event, 'ed-preview', 'edit')" class="text-xs">
@@ -1639,7 +1654,7 @@
             dueListEl.innerHTML = dueStudents.length ? dueStudents.map(s => `
                 <div class="flex items-center justify-between p-2.5 rounded-2xl bg-rose-50 border border-rose-200 gap-2">
                     <div onclick="openStudentBiodata('${s.id}')" class="flex items-center gap-2.5 cursor-pointer group flex-1">
-                        <img src="${s.photo}" class="w-10 h-10 rounded-xl object-cover border border-rose-300">
+                        <img src="${s.photo}" class="w-10 h-10 rounded-xl object-cover border border-rose-300 bg-white">
                         <div>
                             <div class="font-extrabold text-rose-800 text-xs sm:text-sm blink-alert group-hover:underline">${s.name} <span class="text-[10px] font-bold text-slate-500">(${s.id})</span></div>
                             <div class="text-[11px] text-slate-600">${s.branch} • मो: ${s.mobile}</div>
@@ -1663,7 +1678,7 @@
             leaveListEl.innerHTML = leaveTeachers.length ? leaveTeachers.map(t => `
                 <div class="flex items-center justify-between p-2.5 rounded-2xl bg-amber-50 border border-amber-300 gap-2">
                     <div onclick="openTeacherBiodata('${t.id}')" class="flex items-center gap-2.5 cursor-pointer group flex-1">
-                        <img src="${t.photo}" class="w-10 h-10 rounded-xl object-cover border border-amber-400">
+                        <img src="${t.photo}" class="w-10 h-10 rounded-xl object-cover border border-amber-400 bg-white">
                         <div>
                             <div class="font-extrabold text-amber-900 text-xs sm:text-sm blink-alert group-hover:underline">${t.name}</div>
                             <div class="text-[11px] text-slate-600">${t.subject} • मो: ${t.mobile}</div>
@@ -1693,7 +1708,7 @@
                 return `
                     <div onclick="openStudentBiodata('${st.id}')" class="rounded-2xl border border-amber-200 bg-gradient-to-b from-amber-50/70 to-white p-4 text-center space-y-2 shadow-sm cursor-pointer hover:border-amber-400 transition">
                         <span class="px-2.5 py-0.5 rounded-full bg-gold-500 text-navy-950 text-[10px] font-extrabold">${ts.rank} • ${ts.score}</span>
-                        <img src="${st.photo}" class="w-16 h-16 rounded-2xl object-cover mx-auto border-2 border-gold-500 shadow">
+                        <img src="${st.photo}" class="w-16 h-16 rounded-2xl object-cover mx-auto border-2 border-gold-500 shadow bg-white">
                         <div>
                             <h4 class="font-extrabold text-navy-950 text-sm hover:underline">${st.name}</h4>
                             <p class="text-[11px] font-bold text-amber-700 line-clamp-1">${ts.name}</p>
@@ -1708,7 +1723,7 @@
             const filteredSel = db.selectedStudents.filter(x => currentBranch === 'ALL' || x.branch === currentBranch);
             selGrid.innerHTML = filteredSel.map(sel => `
                 <div class="bg-white/10 backdrop-blur-sm border border-gold-500/30 rounded-2xl p-4 flex items-center gap-3.5">
-                    <img src="${sel.photo}" class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shrink-0">
+                    <img src="${sel.photo}" class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shrink-0 bg-white">
                     <div>
                         <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">Selected • ${sel.year}</span>
                         <h4 class="font-extrabold text-white text-sm mt-1">${sel.name}</h4>
@@ -1772,6 +1787,8 @@
             });
             saveDB();
             e.target.reset();
+            tempPhotos.sel = generateIndianPortrait(Date.now() % 90, false, false);
+            document.getElementById('sel-preview').src = tempPhotos.sel;
             closeModal('add-selected-modal');
             renderAll();
             toast('चयनित छात्र Home Page पर जोड़ दिया गया!');
@@ -1798,11 +1815,13 @@
         function addStudent(e) {
             e.preventDefault();
             const branch = document.getElementById('st-branch').value;
+            const gender = document.getElementById('st-gender').value;
             const prefix = branch === 'पानी टंकी के पास' ? 'LE-PT-' : 'LE-HS-';
             const id = prefix + (1001 + db.students.length);
             const totalFee = Number(document.getElementById('st-total-fee').value || 0);
             const paidFee = Number(document.getElementById('st-paid-fee').value || 0);
             const joinDate = document.getElementById('st-date').value;
+            const chosenPhoto = tempPhotos.st || generateIndianPortrait(db.students.length + 55, gender === 'Girl', false);
 
             const st = {
                 id,
@@ -1814,19 +1833,21 @@
                 aadhaarLast4: document.getElementById('st-aadhaar').value.trim(),
                 lastTestScore: 'N/A',
                 mobile: document.getElementById('st-mobile').value.trim(),
-                gender: document.getElementById('st-gender').value,
+                gender,
                 branch,
                 batchId: document.getElementById('st-batch').value,
                 totalFee,
                 paidFee,
                 joinDate,
                 address: document.getElementById('st-address').value.trim(),
-                photo: tempPhotos.st,
+                photo: chosenPhoto,
                 payments: paidFee > 0 ? [{ amount: paidFee, date: joinDate }] : []
             };
             db.students.unshift(st);
             saveDB();
             e.target.reset();
+            tempPhotos.st = generateIndianPortrait(db.students.length + 60, false, false);
+            document.getElementById('st-preview').src = tempPhotos.st;
             setTodayDates();
             syncBatchSelect();
             renderAll();
@@ -1856,7 +1877,7 @@
                     <tr class="hover:bg-slate-50">
                         <td class="py-2.5 px-3">
                             <div onclick="openStudentBiodata('${s.id}')" class="flex items-center gap-2.5 cursor-pointer group">
-                                <img src="${s.photo}" class="w-11 h-11 rounded-xl object-cover border border-slate-300 group-hover:border-gold-500">
+                                <img src="${s.photo}" class="w-11 h-11 rounded-xl object-cover border border-slate-300 group-hover:border-gold-500 bg-white">
                                 <div>
                                     <div class="font-extrabold group-hover:underline ${due > 0 ? 'text-rose-700 blink-alert' : 'text-navy-950'}">${s.name}</div>
                                     <div class="text-[11px] text-slate-500">${s.id} • पिता: ${s.father} • ${s.mobile}</div>
@@ -1906,7 +1927,7 @@
                         </div>
                     </div>
                     <div class="p-4 text-center space-y-2">
-                        <img src="${s.photo}" class="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-navy-900 shadow">
+                        <img src="${s.photo}" class="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-navy-900 shadow bg-white">
                         <div>
                             <span class="px-3 py-0.5 rounded-full bg-gold-500 text-navy-950 text-[11px] font-extrabold">${s.id}</span>
                             <h5 class="text-lg font-extrabold text-navy-950 mt-1">${s.name}</h5>
@@ -1987,9 +2008,12 @@
                 return `
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-4">
-                            <div onclick="openStudentBiodata('${s.id}')" class="cursor-pointer group">
-                                <div class="font-extrabold group-hover:underline ${due > 0 ? 'text-rose-700 blink-alert' : 'text-navy-950'}">${s.name}</div>
-                                <div class="text-[11px] text-slate-500">${s.id} • ${s.mobile}</div>
+                            <div onclick="openStudentBiodata('${s.id}')" class="flex items-center gap-2.5 cursor-pointer group">
+                                <img src="${s.photo}" class="w-9 h-9 rounded-xl object-cover border border-slate-300 bg-white">
+                                <div>
+                                    <div class="font-extrabold group-hover:underline ${due > 0 ? 'text-rose-700 blink-alert' : 'text-navy-950'}">${s.name}</div>
+                                    <div class="text-[11px] text-slate-500">${s.id} • ${s.mobile}</div>
+                                </div>
                             </div>
                         </td>
                         <td class="py-3 px-4 text-xs font-bold">${s.branch}</td>
@@ -2061,11 +2085,13 @@
                 qual: document.getElementById('tc-qual').value.trim(),
                 address: document.getElementById('tc-address').value.trim(),
                 onLeave: false,
-                photo: tempPhotos.tc
+                photo: tempPhotos.tc || generateIndianPortrait(db.teachers.length + 25, false, true)
             };
             db.teachers.unshift(tc);
             saveDB();
             e.target.reset();
+            tempPhotos.tc = generateIndianPortrait(db.teachers.length + 30, false, true);
+            document.getElementById('tc-preview').src = tempPhotos.tc;
             renderAll();
             toast('शिक्षक बायोडाटा सेव हो गया और ID कार्ड बन गया!');
             showTeacherIdCard(tc.id);
@@ -2103,7 +2129,7 @@
             document.getElementById('teachers-grid').innerHTML = list.map(t => `
                 <div class="bg-white p-4 rounded-3xl border ${t.onLeave ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200'} shadow-sm flex flex-col justify-between gap-3">
                     <div onclick="openTeacherBiodata('${t.id}')" class="flex items-center gap-3 cursor-pointer group">
-                        <img src="${t.photo}" class="w-16 h-16 rounded-2xl object-cover border-2 ${t.onLeave ? 'border-amber-500' : 'border-navy-900'} shrink-0">
+                        <img src="${t.photo}" class="w-16 h-16 rounded-2xl object-cover border-2 ${t.onLeave ? 'border-amber-500' : 'border-navy-900'} shrink-0 bg-white">
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t.id} • ${t.branch}</span>
@@ -2153,7 +2179,7 @@
                         </div>
                     </div>
                     <div class="p-4 text-center space-y-2">
-                        <img src="${t.photo}" class="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-gold-500 shadow">
+                        <img src="${t.photo}" class="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-gold-500 shadow bg-white">
                         <div>
                             <span class="px-3 py-0.5 rounded-full bg-navy-900 text-gold-400 text-[11px] font-extrabold">${t.id}</span>
                             <h5 class="text-lg font-extrabold text-navy-950 mt-1">${t.name}</h5>
@@ -2188,6 +2214,7 @@
             document.getElementById('batch-teachers-checklist').innerHTML = db.teachers.map(t => `
                 <label class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-navy-800">
                     <input type="checkbox" name="bt-tc-cb" value="${t.id}" class="w-4 h-4 accent-navy-900">
+                    <img src="${t.photo}" class="w-8 h-8 rounded-lg object-cover border bg-white">
                     <div class="text-xs">
                         <span class="font-extrabold text-navy-950">${t.name}</span>
                         <span class="text-slate-500 block text-[10px]">${t.subject} (${t.branch})</span>
@@ -2287,11 +2314,9 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('brand-logo-img').src = getBrandLogo();
-            const savedFb = localStorage.getItem(FB_URL_KEY);
-            if (savedFb) {
-                document.getElementById('fb-db-url').value = savedFb;
-                document.getElementById('sync-status-badge').textContent = 'CLOUD SYNCED';
-            }
+            document.getElementById('st-preview').src = tempPhotos.st;
+            document.getElementById('tc-preview').src = tempPhotos.tc;
+            document.getElementById('sel-preview').src = tempPhotos.sel;
             setTodayDates();
             syncBatchSelect();
             renderAll();
